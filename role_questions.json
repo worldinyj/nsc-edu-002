@@ -1,0 +1,386 @@
+{
+  "schemaVersion": "1.0",
+  "source": "사용자 제공 2026-12-31 직급별 행동규범 (고급·중간·초급 관리자 및 종사자)",
+  "status": "review_required",
+  "note": "문항은 교육용 요약. 정답은 원문이 배치된 원칙이며 모든 실제 상황의 유일한 분류를 뜻하지 않는다. 속성의 명시적 연결이 없으므로 attributeId는 null. 공개 범위를 확인 후 사용.",
+  "questions": [
+    {
+      "id": "ROLE-01",
+      "role": "senior",
+      "prompt": "구성원 개개인의 자격과 역량이 요구 요건에 부합하는지 주기적으로 확인한다.",
+      "answerPrincipleId": "PA",
+      "optionPrincipleIds": [
+        "PA",
+        "WE",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "PA",
+        "excerptCue": "구성원 개개인의 자격과 역량 ... 주기적으로 확인하여야 한다."
+      },
+      "explanation": "제공된 senior 행동규범에서 이 행동은 PA 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-02",
+      "role": "senior",
+      "prompt": "의사결정에 상충되는 메시지가 함께 전달되지 않도록 유의한다.",
+      "answerPrincipleId": "CO",
+      "optionPrincipleIds": [
+        "CO",
+        "CL",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "CO",
+        "excerptCue": "의도하지 않거나 서로 상충되는 메시지가 함께 전달되지 않도록 유의하여야 한다."
+      },
+      "explanation": "제공된 senior 행동규범에서 이 행동은 CO 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-03",
+      "role": "senior",
+      "prompt": "공정문화에 따른 보상과 과오에 대한 기준을 문서화하고 일관되게 시행한다.",
+      "answerPrincipleId": "LA",
+      "optionPrincipleIds": [
+        "LA",
+        "QA",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "LA",
+        "excerptCue": "공정문화(Just Culture)를 확립 ... 기준 및 절차를 명확히 하여 문서화하고 일관성 있게 시행하여야 한다."
+      },
+      "explanation": "제공된 senior 행동규범에서 이 행동은 LA 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-04",
+      "role": "senior",
+      "prompt": "다양한 분야의 자체진단과 제3자 평가를 적절히 혼합한다.",
+      "answerPrincipleId": "CL",
+      "optionPrincipleIds": [
+        "CL",
+        "WP",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "CL",
+        "excerptCue": "자체진단과 제3자 평가를 적절히 혼합 시행하여 ... 개선효과를 제고하여야 한다."
+      },
+      "explanation": "제공된 senior 행동규범에서 이 행동은 CL 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-05",
+      "role": "senior",
+      "prompt": "안전건의 접수 과정에서 제보자의 기밀성을 보장하고 후속조치를 관리한다.",
+      "answerPrincipleId": "RC",
+      "optionPrincipleIds": [
+        "RC",
+        "DM",
+        "QA"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "RC",
+        "excerptCue": "제보 및 제안자의 익명성을 요하는 경우 개인정보 보호 등 기밀성을 보장 ... 후속조치"
+      },
+      "explanation": "제공된 senior 행동규범에서 이 행동은 RC 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-06",
+      "role": "middle",
+      "prompt": "협업과 팀워크를 장려하고 구성원의 안전 위해요소 발굴·개선을 독려한다.",
+      "answerPrincipleId": "PA",
+      "optionPrincipleIds": [
+        "PA",
+        "DM",
+        "CL"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "PA",
+        "excerptCue": "전문가적 업무환경을 조성하고 협업 및 팀워크를 적극 장려 ... 독려하여야 한다."
+      },
+      "explanation": "제공된 middle 행동규범에서 이 행동은 PA 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-07",
+      "role": "middle",
+      "prompt": "중요 의사결정의 배경과 근거에 대해 자유롭게 질문하도록 권장한다.",
+      "answerPrincipleId": "CO",
+      "optionPrincipleIds": [
+        "CO",
+        "PI",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "CO",
+        "excerptCue": "의사결정에 대한 배경 또는 근거 등을 정확히 이해하지 못하는 경우 자유롭게 질문할 수 있도록 권장"
+      },
+      "explanation": "제공된 middle 행동규범에서 이 행동은 CO 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-08",
+      "role": "middle",
+      "prompt": "관리자 관찰 결과를 상세히 설명하고 유용한 피드백을 제공한다.",
+      "answerPrincipleId": "LA",
+      "optionPrincipleIds": [
+        "LA",
+        "RC",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "LA",
+        "excerptCue": "관리자 관찰 수행결과 ... 유용한 피드백을 제공하도록 노력하여야 한다."
+      },
+      "explanation": "제공된 middle 행동규범에서 이 행동은 LA 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-09",
+      "role": "middle",
+      "prompt": "견해 차이와 갈등을 절차화된 프로세스로 공정하고 객관적으로 해결한다.",
+      "answerPrincipleId": "WE",
+      "optionPrincipleIds": [
+        "WE",
+        "QA",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "WE",
+        "excerptCue": "견해 차이와 갈등에 대하여 절차화된 프로세스를 통해 공정하고 객관적으로 해결"
+      },
+      "explanation": "제공된 middle 행동규범에서 이 행동은 WE 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-10",
+      "role": "middle",
+      "prompt": "원자력 및 비원자력 산업 분야의 벤치마킹을 적극 장려한다.",
+      "answerPrincipleId": "CL",
+      "optionPrincipleIds": [
+        "CL",
+        "CO",
+        "PI"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "CL",
+        "excerptCue": "원자력 산업계뿐만 아니라 비원자력 산업분야에 대한 벤치마킹도 적극 장려"
+      },
+      "explanation": "제공된 middle 행동규범에서 이 행동은 CL 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-11",
+      "role": "junior",
+      "prompt": "조직 전체에 정보가 자연스럽고 투명하게 전달되도록 장려한다.",
+      "answerPrincipleId": "CO",
+      "optionPrincipleIds": [
+        "CO",
+        "PA",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "CO",
+        "excerptCue": "조직 구성원들 간 정보가 자연스럽고 투명하게 전달되고 공유될 수 있도록 장려"
+      },
+      "explanation": "제공된 junior 행동규범에서 이 행동은 CO 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-12",
+      "role": "junior",
+      "prompt": "괴롭힘이나 굴욕적 행동이 용납되지 않는 업무환경을 조성한다.",
+      "answerPrincipleId": "WE",
+      "optionPrincipleIds": [
+        "WE",
+        "PI",
+        "CL"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "WE",
+        "excerptCue": "괴롭힘 또는 굴욕적 행위를 하지 않아야 하며 그러한 행위들이 용납되지 않는 업무환경을 조성"
+      },
+      "explanation": "제공된 junior 행동규범에서 이 행동은 WE 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-13",
+      "role": "junior",
+      "prompt": "구성원들의 지속적인 학습을 권장하는 업무환경을 조성한다.",
+      "answerPrincipleId": "CL",
+      "optionPrincipleIds": [
+        "CL",
+        "QA",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "CL",
+        "excerptCue": "조직 구성원들이 지속적으로 학습하고 이를 적극적으로 권장하는 업무환경을 조성"
+      },
+      "explanation": "제공된 junior 행동규범에서 이 행동은 CL 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-14",
+      "role": "junior",
+      "prompt": "시정조치가 문제를 해결했는지 그 효과성을 검토하고 확인한다.",
+      "answerPrincipleId": "PI",
+      "optionPrincipleIds": [
+        "PI",
+        "CO",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "PI",
+        "excerptCue": "시정조치가 제기된 문제점을 완전하게 해결하였는지 확인하기 위하여 ... 효과성을 검토"
+      },
+      "explanation": "제공된 junior 행동규범에서 이 행동은 PI 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-15",
+      "role": "junior",
+      "prompt": "우려·제안의 제기는 책임이자 권리라는 점을 설명하고 참여를 독려한다.",
+      "answerPrincipleId": "RC",
+      "optionPrincipleIds": [
+        "RC",
+        "WP",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "RC",
+        "excerptCue": "책임사항이자 권리임을 조직 구성원들에게 설명하고 적극적인 참여를 독려"
+      },
+      "explanation": "제공된 junior 행동규범에서 이 행동은 RC 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-16",
+      "role": "employee",
+      "prompt": "주어진 과업에 주인의식과 책임감을 갖는다.",
+      "answerPrincipleId": "PA",
+      "optionPrincipleIds": [
+        "PA",
+        "CL",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "PA",
+        "excerptCue": "준비, 계획 및 실행 등 업무전반에 대한 주인의식과 책임감을 갖고"
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 PA 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-17",
+      "role": "employee",
+      "prompt": "조직 구성원 사이에서 제안, 권고 및 우려사항을 경청하고 의견을 구한다.",
+      "answerPrincipleId": "CO",
+      "optionPrincipleIds": [
+        "CO",
+        "WP",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "CO",
+        "excerptCue": "제안, 권고 및 우려사항 등에 대하여 경청하며 적극적으로 의견을 구하여야 한다."
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 CO 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-18",
+      "role": "employee",
+      "prompt": "동료의 아이디어, 건의, 질문이나 다른 견해를 적극 경청하고 수용한다.",
+      "answerPrincipleId": "WE",
+      "optionPrincipleIds": [
+        "WE",
+        "PI",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "WE",
+        "excerptCue": "아이디어, 제안 및 건의 사항, 질문이나 서로 달리하는 견해 등을 적극 경청하고 수용"
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 WE 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-19",
+      "role": "employee",
+      "prompt": "벤치마킹에 적극 참여하고 결과를 업무 개선에 활용한다.",
+      "answerPrincipleId": "CL",
+      "optionPrincipleIds": [
+        "CL",
+        "RC",
+        "QA"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "CL",
+        "excerptCue": "벤치마킹에 적극 참여하고 결과를 활용하여 업무를 개선할 수 있도록 노력"
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 CL 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-20",
+      "role": "employee",
+      "prompt": "발견된 문제의 기준과 실제의 차이(GAP)를 분석·진단하여 해결방안을 찾는다.",
+      "answerPrincipleId": "PI",
+      "optionPrincipleIds": [
+        "PI",
+        "CO",
+        "WE"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "PI",
+        "excerptCue": "기준과의 차이(GAP)를 정확히 분석 및 진단하여 올바른 해결방안을 강구"
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 PI 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-21",
+      "role": "employee",
+      "prompt": "안전에 대한 우려나 제안을 제기하는 것을 자신의 책무이자 권리로 인식한다.",
+      "answerPrincipleId": "RC",
+      "optionPrincipleIds": [
+        "RC",
+        "LA",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "RC",
+        "excerptCue": "제기하는 것은 종사자의 책무이자 권리임을 인식하고 적극적으로 참여"
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 RC 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    }
+  ]
+}

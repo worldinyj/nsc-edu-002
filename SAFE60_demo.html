@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SAFE 60 | 원자력안전문화 챌린지</title>
+<style>
+:root{color-scheme:dark;--bg:#101629;--panel:#1b2540;--ink:#f5f7ff;--muted:#b4bfd8;--accent:#a7f3d0;--blue:#93c5fd;--warn:#fcd34d;--err:#fecaca}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 85% 5%,#26365d 0%,var(--bg) 60%);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);min-height:100vh}
+main{max-width:690px;margin:auto;padding:22px 18px 36px} header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0 18px} .brand{font-weight:900;letter-spacing:.12em;font-size:19px}.brand span{color:var(--accent)} .pill{font-size:12px;background:#273651;border:1px solid #43516c;border-radius:999px;color:var(--muted);padding:7px 11px} h1{font-size:clamp(32px,7vw,50px);letter-spacing:-.045em;line-height:1.1;margin:12px 0} h2{line-height:1.4;font-size:23px} p{line-height:1.65;color:var(--muted)} .panel{border:1px solid #3b4762;background:linear-gradient(140deg,#21304b,#1a233a);border-radius:24px;padding:20px;margin:14px 0;box-shadow:0 12px 35px #0003} button{font:inherit;cursor:pointer;min-height:48px;border-radius:16px;border:1px solid #475670;background:#263650;color:var(--ink);padding:13px 16px;text-align:left;line-height:1.4;font-weight:650}button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}button:hover{border-color:var(--accent)}button:disabled{cursor:default;opacity:.68} .mode{width:100%;display:flex;align-items:center;gap:14px;margin-top:10px}.mode .num{background:#a7f3d0;color:#152c2a;min-width:45px;height:45px;border-radius:13px;display:grid;place-items:center;font-weight:900}.mode strong{display:block}.mode small{display:block;margin-top:3px;color:var(--muted);font-weight:400}.primary{background:var(--accent);color:#123228;border:0;text-align:center;width:100%;font-weight:800}.row{display:flex;gap:12px;align-items:center;justify-content:space-between}.row>*{min-width:0}.field{padding:12px 0}input{width:90px;border-radius:12px;background:#101a2f;color:white;border:1px solid #5a6a86;padding:12px;font:inherit} .stat{flex:1;background:#152039;border-radius:16px;padding:12px;text-align:center}.stat small{color:var(--muted);display:block;font-size:12px}.stat b{display:block;font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}.bar{height:9px;background:#35415b;border-radius:20px;overflow:hidden;margin:13px 0}.bar i{display:block;background:var(--accent);height:100%;width:100%;transition:width .16s linear}.bar.low i{background:var(--warn)} .question{min-height:100px;margin:14px 0 18px;white-space:pre-line;font-size:clamp(18px,4.7vw,23px);font-weight:750;line-height:1.55;letter-spacing:-.02em}.opt{display:flex;gap:12px;align-items:center;width:100%;margin:9px 0}.opt .key{flex:none;width:32px;height:32px;display:grid;place-items:center;background:#425372;border-radius:11px;font-size:14px;color:white}.opt.ok{background:#17443e;border-color:#78d5b5}.opt.wrong{background:#492f47;border-color:#efacbd}.hint{min-height:30px;font-size:14px;margin-top:8px;color:var(--muted)} .hint.ok{color:var(--accent)}.hint.wrong{color:var(--err)}.review{margin-top:12px;padding:14px;border:1px solid #43516c;border-radius:14px;background:#19243a}.review p{margin:5px 0 0;font-size:14px}.review b{color:var(--accent)}.tag{display:inline-block;padding:4px 8px;border:1px solid #54627c;border-radius:8px;color:var(--blue);font-size:12px}.scoreBig{font-size:62px;line-height:1;color:var(--accent);font-weight:850;letter-spacing:-.06em}.small{font-size:13px}.secondary{text-align:center;width:100%;margin-top:10px}.off{display:none!important}footer{font-size:12px;color:var(--muted);margin-top:24px;text-align:center;line-height:1.6} @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main>
+<header><div class="brand">SAFE<span>60</span></div><span class="pill">교육용 로컬 데모</span></header>
+<section id="home">
+<span class="tag">NUCLEAR SAFETY CULTURE · 10 / 40</span>
+<h1>60초로 안전문화<br>기억을 깨우다.</h1>
+<p>세 가지 게임, 하나의 목표. 정확히 기억하고 그 의미를 이해해 보세요. 실제 업무 판단 속도를 평가하는 게임이 아닙니다.</p>
+<div class="panel"><div class="row field"><label for="seconds"><b>제한시간(초)</b><br><span class="small" style="color:var(--muted)">기본 60초 · 데모에서 변경 가능</span></label><input id="seconds" type="number" min="15" max="300" value="60" inputmode="numeric"></div>
+<button class="mode" data-mode="principle"><span class="num">01</span><div><strong>PRINCIPLE MATCH</strong><small>속성을 보고 해당 10원칙 찾기</small></div></button>
+<button class="mode" data-mode="attribute"><span class="num">02</span><div><strong>ATTRIBUTE RUSH</strong><small>정의와 정확한 속성 연결하기</small></div></button>
+<button class="mode" data-mode="role"><span class="num">03</span><div><strong>ROLE DECODER</strong><small>역할별 행동규범과 원칙 연결하기</small></div></button></div>
+<p class="small">이 파일은 한 기기에서 직접 체험하는 시제품입니다. 수업 QR, 다기기 결과 공유, 관리자 인증과 실제 시상은 아직 연결되지 않았습니다.</p>
+</section>
+<section id="play" class="off"><div class="row"><span id="modeLabel" class="tag"></span><button id="exit" style="min-height:40px">종료</button></div>
+<div class="row" style="margin-top:14px"><div class="stat"><small>남은 시간</small><b id="timer" aria-live="off">60</b></div><div class="stat"><small>정답</small><b id="correct">0</b></div><div class="stat"><small>연속 정답</small><b id="streak">0</b></div></div><div id="bar" class="bar"><i></i></div>
+<div class="panel"><span id="index" class="tag"></span><div id="question" class="question" tabindex="-1"></div><div id="choices"></div><div id="feedback" role="status" class="hint"></div></div>
+<button id="skip" class="secondary">건너뛰기</button>
+</section>
+<section id="results" class="off"><span class="tag">CHALLENGE COMPLETE</span><h1>오늘의 챌린지</h1><div class="panel"><div class="scoreBig" id="finalScore"></div><p id="summary"></p><p>잘 맞힌 것뿐 아니라 헷갈렸던 개념까지 확인하고 다음 라운드에서 연습해 보세요.</p><button class="primary" id="again">다른 게임 도전하기</button></div><div class="panel"><h2>이번 라운드 복습</h2><div id="review"></div></div></section>
+<footer>사용자 제공 원자력안전문화 10원칙·40속성 및 역할별 행동규범 기반<br>이 시제품은 학습 도구이며 실제 업무 절차·개인 안전문화 평가를 대체하지 않습니다.</footer>
+</main>
+<script id="framework" type="application/json">{
+  "schemaVersion": "1.0",
+  "source": {
+    "title": "원자력안전문화 실천지침",
+    "type": "user_supplied",
+    "receivedAt": "2026-12-31",
+    "officialEdition": null,
+    "note": "사용자가 제공한 이름·코드·문장, 공식 판본 및 배포 권한 확인 필요"
+  },
+  "principles": [
+    {
+      "id": "PA",
+      "number": 1,
+      "title": "모든 종사자는 원자력안전에 책임이 있다.",
+      "english": "Personal Accountability",
+      "attributes": [
+        {
+          "id": "PA1",
+          "title": "규정",
+          "definition": "모든 종사자는 원자력안전 규정 및 절차의 중요성을 인식하고 준수한다."
+        },
+        {
+          "id": "PA2",
+          "title": "업무 책임의식",
+          "definition": "모든 종사자는 원자력안전을 위한 본인의 업무에 대해 책임을 이해하고 실천한다."
+        },
+        {
+          "id": "PA3",
+          "title": "팀워크",
+          "definition": "모든 종사자는 원자력안전이 유지될 수 있도록 본인의 업무에 대해 조직 안팎으로 소통하고 협력한다."
+        }
+      ]
+    },
+    {
+      "id": "QA",
+      "number": 2,
+      "title": "모든 종사자는 자만하지 않고 지속적으로 의문을 제기한다.",
+      "english": "Questioning Attitude",
+      "attributes": [
+        {
+          "id": "QA1",
+          "title": "원자력의 특수성",
+          "definition": "모든 종사자는 복잡한 원자력기술이 예상치 못한 사건을 발생시킬 수 있음을 인식한다."
+        },
+        {
+          "id": "QA2",
+          "title": "불확실성 확인",
+          "definition": "모든 종사자는 불확실할 경우 작업을 중단하고 작업 재개 전 리스크를 평가하고 관리한다."
+        },
+        {
+          "id": "QA3",
+          "title": "가정상황 확인",
+          "definition": "모든 종사자는 어떤 사안이 정확하지 않다고 판단될 경우 의문을 제기하고 반대의견을 제시한다."
+        },
+        {
+          "id": "QA4",
+          "title": "자만 방지",
+          "definition": "모든 종사자는 발생 가능한 실수, 잠재적인 문제 및 리스크를 인지하고 대비한다."
+        }
+      ]
+    },
+    {
+      "id": "CO",
+      "number": 3,
+      "title": "모든 종사자는 원자력안전에 중점을 두고 의사소통 한다.",
+      "english": "Safety Communication",
+      "attributes": [
+        {
+          "id": "CO1",
+          "title": "업무 소통",
+          "definition": "모든 종사자는 모든 업무 활동에서 원자력안전을 염두에 두고 소통한다."
+        },
+        {
+          "id": "CO2",
+          "title": "의사결정 근거",
+          "definition": "리더는 운영 및 조직의 의사결정 근거에 대해 시의 적절하게 소통한다."
+        },
+        {
+          "id": "CO3",
+          "title": "투명한 정보 공유",
+          "definition": "모든 종사자는 수직•수평 관계에 있는 직원 및 조직과 투명하고 솔직하게 정보를 공유하고 소통한다."
+        },
+        {
+          "id": "CO4",
+          "title": "방침",
+          "definition": "리더는 원자력안전 최우선 방침을 수시로 전파하고 강조한다."
+        }
+      ]
+    },
+    {
+      "id": "LA",
+      "number": 4,
+      "title": "리더는 원자력안전을 위한 의사결정과 행동으로 모범을 보인다.",
+      "english": "Leadership Accountability",
+      "attributes": [
+        {
+          "id": "LA1",
+          "title": "자원",
+          "definition": "리더는 인력, 설비 및 예산 등의 자원이 원자력안전을 위해 이용 가능하도록 지원한다."
+        },
+        {
+          "id": "LA2",
+          "title": "현장 순시",
+          "definition": "리더는 자주 현장을 방문하여 관찰, 코칭하고 규정과 방침을 준수하도록 강조한다."
+        },
+        {
+          "id": "LA3",
+          "title": "인센티브, 보상 및 징벌",
+          "definition": "리더는 보상과 징벌이 원자력안전 정책에 부합되도록 하며 원자력안전을 최우선시 하는 행위와 성과를 강조한다."
+        },
+        {
+          "id": "LA4",
+          "title": "전략적 안전방침",
+          "definition": "리더는 의사결정 시 원자력안전을 최우선으로 고려한다."
+        },
+        {
+          "id": "LA5",
+          "title": "변화 관리",
+          "definition": "리더는 원자력안전 최우선 방침이 유지되도록 변화를 체계적으로 평가하고 관리한다."
+        },
+        {
+          "id": "LA6",
+          "title": "역할, 책임 및 권한",
+          "definition": "리더는 원자력안전을 보장하기 위하여 역할, 책임 및 권한을 명확히 규정한다."
+        },
+        {
+          "id": "LA7",
+          "title": "지속적 진단",
+          "definition": "리더는 다양한 모니터링 기법을 활용하여 원자력 안전을 지속적으로 진단한다."
+        },
+        {
+          "id": "LA8",
+          "title": "리더의 솔선수범",
+          "definition": "리더는 원자력안전에 대한 본보기가 되도록 행동하고 실천한다."
+        }
+      ]
+    },
+    {
+      "id": "DM",
+      "number": 5,
+      "title": "원자력안전에 관한 의사결정은 체계적이고 엄격해야 한다.",
+      "english": "Decision Making",
+      "attributes": [
+        {
+          "id": "DM1",
+          "title": "일관적 프로세스",
+          "definition": "모든 종사자는 의사결정 시 일관적이고 체계적인 방법을 사용한다."
+        },
+        {
+          "id": "DM2",
+          "title": "보수적 성향",
+          "definition": "모든 종사자는 의사결정 시 원자력안전을 고려하여 보수적이고 신중함을 견지한다."
+        },
+        {
+          "id": "DM3",
+          "title": "의사결정 책임",
+          "definition": "원자력안전에 대한 의사결정 시 개개인의 책임을 명확히 한다."
+        }
+      ]
+    },
+    {
+      "id": "WE",
+      "number": 6,
+      "title": "신뢰와 존중의 업무환경을 조성한다.",
+      "english": "Respectful Work Environment",
+      "attributes": [
+        {
+          "id": "WE1",
+          "title": "분명한 존중",
+          "definition": "모든 종사자는 상호간 존엄과 존중으로 대한다."
+        },
+        {
+          "id": "WE2",
+          "title": "의견 존중",
+          "definition": "모든 종사자가 원자력안전에 대한 의문을 제기하고 다른 의견을 제안할 수 있도록 격려하고 존중한다."
+        },
+        {
+          "id": "WE3",
+          "title": "높은 신뢰",
+          "definition": "신뢰가 직원들 상호간 및 조직 전반에 형성되어 있다."
+        },
+        {
+          "id": "WE4",
+          "title": "갈등 해소",
+          "definition": "공정하고 객관적인 방법을 통해 갈등을 해결한다."
+        }
+      ]
+    },
+    {
+      "id": "CL",
+      "number": 7,
+      "title": "지속적으로 학습할 수 있는 분위기를 조성한다.",
+      "english": "Continuous Learning",
+      "attributes": [
+        {
+          "id": "CL1",
+          "title": "운전 경험",
+          "definition": "운전경험은 체계적이고 효과적으로 수집하고 분석하며 그 결과는 시의 적절하게 조치한다."
+        },
+        {
+          "id": "CL2",
+          "title": "자체 진단",
+          "definition": "프로그램, 관행 및 성과에 대해 비판적이고 객관적인 평가를 정기적으로 수행한다."
+        },
+        {
+          "id": "CL3",
+          "title": "벤치마킹",
+          "definition": "지식, 기술 및 안전성능을 지속적으로 향상시키기 위해 벤치마킹한다."
+        },
+        {
+          "id": "CL4",
+          "title": "교육 훈련",
+          "definition": "높은 수준의 교육훈련을 통해 전문 인력을 양성하고 엄격한 원자력안전 기준을 강조한다."
+        }
+      ]
+    },
+    {
+      "id": "PI",
+      "number": 8,
+      "title": "원자력안전에 영향을 줄 수 있는 문제를 즉시 확인하고 조치한다.",
+      "english": "Problem Identification and Resolution",
+      "attributes": [
+        {
+          "id": "PI1",
+          "title": "문제 파악",
+          "definition": "원자력안전에 대한 문제점 도출이 용이하도록 운영개선프로그램(CAP)을 운영한다."
+        },
+        {
+          "id": "PI2",
+          "title": "문제 평가",
+          "definition": "문제에 대한 원인분석 및 시정조치를 원자력안전의 중요도에 맞게 철저히 평가한다."
+        },
+        {
+          "id": "PI3",
+          "title": "문제 해결",
+          "definition": "원자력안전에 대한 문제를 중요도에 따라 시의 적절하고 효과적으로 조치한다."
+        },
+        {
+          "id": "PI4",
+          "title": "경향 분석",
+          "definition": "운영개선프로그램 등에서 수집한 정보를 종합하여 주기적으로 경향을 분석한다."
+        }
+      ]
+    },
+    {
+      "id": "RC",
+      "number": 9,
+      "title": "원자력안전에 관한 우려사항을 자유롭게 제기할 수 있는 안전중시 업무환경을 조성한다.",
+      "english": "Environment for Raising Concerns",
+      "attributes": [
+        {
+          "id": "RC1",
+          "title": "안전중시 업무환경 정책",
+          "definition": "원자력안전에 관한 우려사항을 제기 할 수 있도록 개인의 권리와 의무를 보장하는 정책을 시행한다."
+        },
+        {
+          "id": "RC2",
+          "title": "안전건의 프로세스",
+          "definition": "원자력안전에 관한 우려사항을 자유롭게 제기하고 처리할 수 있는 독립적인 프로세스를 운영한다."
+        }
+      ]
+    },
+    {
+      "id": "WP",
+      "number": 10,
+      "title": "원자력안전 유지를 위한 작업 활동을 계획하고 관리하는 프로세스를 운영한다.",
+      "english": "Work Processes",
+      "attributes": [
+        {
+          "id": "WP1",
+          "title": "작업 관리",
+          "definition": "원자력안전을 최우선적으로 고려하여 작업계획을 수립하고 시행하는 프로세스를 운영한다."
+        },
+        {
+          "id": "WP2",
+          "title": "설계 여유도",
+          "definition": "설계 여유도 내에서 설비를 운영하고 변경 시에는 체계적이고 엄격한 프로세스를 적용한다. 특히, 핵분열물질 방어, 심층 방어 및 안전설비 유지 등에 주의를 기울인다."
+        },
+        {
+          "id": "WP3",
+          "title": "문서화",
+          "definition": "문서 작성 및 관리는 완벽하고 정확하며 최신의 상태를 유지한다."
+        },
+        {
+          "id": "WP4",
+          "title": "절차 준수",
+          "definition": "모든 종사자는 프로세스, 절차 및 작업 지침을 준수한다."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script id="roledata" type="application/json">{
+  "schemaVersion": "1.0",
+  "source": "사용자 제공 2026-12-31 직급별 행동규범 (고급·중간·초급 관리자 및 종사자)",
+  "status": "review_required",
+  "note": "문항은 교육용 요약. 정답은 원문이 배치된 원칙이며 모든 실제 상황의 유일한 분류를 뜻하지 않는다. 속성의 명시적 연결이 없으므로 attributeId는 null. 공개 범위를 확인 후 사용.",
+  "questions": [
+    {
+      "id": "ROLE-01",
+      "role": "senior",
+      "prompt": "구성원 개개인의 자격과 역량이 요구 요건에 부합하는지 주기적으로 확인한다.",
+      "answerPrincipleId": "PA",
+      "optionPrincipleIds": [
+        "PA",
+        "WE",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "PA",
+        "excerptCue": "구성원 개개인의 자격과 역량 ... 주기적으로 확인하여야 한다."
+      },
+      "explanation": "제공된 senior 행동규범에서 이 행동은 PA 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-02",
+      "role": "senior",
+      "prompt": "의사결정에 상충되는 메시지가 함께 전달되지 않도록 유의한다.",
+      "answerPrincipleId": "CO",
+      "optionPrincipleIds": [
+        "CO",
+        "CL",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "CO",
+        "excerptCue": "의도하지 않거나 서로 상충되는 메시지가 함께 전달되지 않도록 유의하여야 한다."
+      },
+      "explanation": "제공된 senior 행동규범에서 이 행동은 CO 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-03",
+      "role": "senior",
+      "prompt": "공정문화에 따른 보상과 과오에 대한 기준을 문서화하고 일관되게 시행한다.",
+      "answerPrincipleId": "LA",
+      "optionPrincipleIds": [
+        "LA",
+        "QA",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "LA",
+        "excerptCue": "공정문화(Just Culture)를 확립 ... 기준 및 절차를 명확히 하여 문서화하고 일관성 있게 시행하여야 한다."
+      },
+      "explanation": "제공된 senior 행동규범에서 이 행동은 LA 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-04",
+      "role": "senior",
+      "prompt": "다양한 분야의 자체진단과 제3자 평가를 적절히 혼합한다.",
+      "answerPrincipleId": "CL",
+      "optionPrincipleIds": [
+        "CL",
+        "WP",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "CL",
+        "excerptCue": "자체진단과 제3자 평가를 적절히 혼합 시행하여 ... 개선효과를 제고하여야 한다."
+      },
+      "explanation": "제공된 senior 행동규범에서 이 행동은 CL 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-05",
+      "role": "senior",
+      "prompt": "안전건의 접수 과정에서 제보자의 기밀성을 보장하고 후속조치를 관리한다.",
+      "answerPrincipleId": "RC",
+      "optionPrincipleIds": [
+        "RC",
+        "DM",
+        "QA"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "RC",
+        "excerptCue": "제보 및 제안자의 익명성을 요하는 경우 개인정보 보호 등 기밀성을 보장 ... 후속조치"
+      },
+      "explanation": "제공된 senior 행동규범에서 이 행동은 RC 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-06",
+      "role": "middle",
+      "prompt": "협업과 팀워크를 장려하고 구성원의 안전 위해요소 발굴·개선을 독려한다.",
+      "answerPrincipleId": "PA",
+      "optionPrincipleIds": [
+        "PA",
+        "DM",
+        "CL"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "PA",
+        "excerptCue": "전문가적 업무환경을 조성하고 협업 및 팀워크를 적극 장려 ... 독려하여야 한다."
+      },
+      "explanation": "제공된 middle 행동규범에서 이 행동은 PA 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-07",
+      "role": "middle",
+      "prompt": "중요 의사결정의 배경과 근거에 대해 자유롭게 질문하도록 권장한다.",
+      "answerPrincipleId": "CO",
+      "optionPrincipleIds": [
+        "CO",
+        "PI",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "CO",
+        "excerptCue": "의사결정에 대한 배경 또는 근거 등을 정확히 이해하지 못하는 경우 자유롭게 질문할 수 있도록 권장"
+      },
+      "explanation": "제공된 middle 행동규범에서 이 행동은 CO 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-08",
+      "role": "middle",
+      "prompt": "관리자 관찰 결과를 상세히 설명하고 유용한 피드백을 제공한다.",
+      "answerPrincipleId": "LA",
+      "optionPrincipleIds": [
+        "LA",
+        "RC",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "LA",
+        "excerptCue": "관리자 관찰 수행결과 ... 유용한 피드백을 제공하도록 노력하여야 한다."
+      },
+      "explanation": "제공된 middle 행동규범에서 이 행동은 LA 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-09",
+      "role": "middle",
+      "prompt": "견해 차이와 갈등을 절차화된 프로세스로 공정하고 객관적으로 해결한다.",
+      "answerPrincipleId": "WE",
+      "optionPrincipleIds": [
+        "WE",
+        "QA",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "WE",
+        "excerptCue": "견해 차이와 갈등에 대하여 절차화된 프로세스를 통해 공정하고 객관적으로 해결"
+      },
+      "explanation": "제공된 middle 행동규범에서 이 행동은 WE 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-10",
+      "role": "middle",
+      "prompt": "원자력 및 비원자력 산업 분야의 벤치마킹을 적극 장려한다.",
+      "answerPrincipleId": "CL",
+      "optionPrincipleIds": [
+        "CL",
+        "CO",
+        "PI"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "CL",
+        "excerptCue": "원자력 산업계뿐만 아니라 비원자력 산업분야에 대한 벤치마킹도 적극 장려"
+      },
+      "explanation": "제공된 middle 행동규범에서 이 행동은 CL 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-11",
+      "role": "junior",
+      "prompt": "조직 전체에 정보가 자연스럽고 투명하게 전달되도록 장려한다.",
+      "answerPrincipleId": "CO",
+      "optionPrincipleIds": [
+        "CO",
+        "PA",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "CO",
+        "excerptCue": "조직 구성원들 간 정보가 자연스럽고 투명하게 전달되고 공유될 수 있도록 장려"
+      },
+      "explanation": "제공된 junior 행동규범에서 이 행동은 CO 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-12",
+      "role": "junior",
+      "prompt": "괴롭힘이나 굴욕적 행동이 용납되지 않는 업무환경을 조성한다.",
+      "answerPrincipleId": "WE",
+      "optionPrincipleIds": [
+        "WE",
+        "PI",
+        "CL"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "WE",
+        "excerptCue": "괴롭힘 또는 굴욕적 행위를 하지 않아야 하며 그러한 행위들이 용납되지 않는 업무환경을 조성"
+      },
+      "explanation": "제공된 junior 행동규범에서 이 행동은 WE 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-13",
+      "role": "junior",
+      "prompt": "구성원들의 지속적인 학습을 권장하는 업무환경을 조성한다.",
+      "answerPrincipleId": "CL",
+      "optionPrincipleIds": [
+        "CL",
+        "QA",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "CL",
+        "excerptCue": "조직 구성원들이 지속적으로 학습하고 이를 적극적으로 권장하는 업무환경을 조성"
+      },
+      "explanation": "제공된 junior 행동규범에서 이 행동은 CL 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-14",
+      "role": "junior",
+      "prompt": "시정조치가 문제를 해결했는지 그 효과성을 검토하고 확인한다.",
+      "answerPrincipleId": "PI",
+      "optionPrincipleIds": [
+        "PI",
+        "CO",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "PI",
+        "excerptCue": "시정조치가 제기된 문제점을 완전하게 해결하였는지 확인하기 위하여 ... 효과성을 검토"
+      },
+      "explanation": "제공된 junior 행동규범에서 이 행동은 PI 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-15",
+      "role": "junior",
+      "prompt": "우려·제안의 제기는 책임이자 권리라는 점을 설명하고 참여를 독려한다.",
+      "answerPrincipleId": "RC",
+      "optionPrincipleIds": [
+        "RC",
+        "WP",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "RC",
+        "excerptCue": "책임사항이자 권리임을 조직 구성원들에게 설명하고 적극적인 참여를 독려"
+      },
+      "explanation": "제공된 junior 행동규범에서 이 행동은 RC 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-16",
+      "role": "employee",
+      "prompt": "주어진 과업에 주인의식과 책임감을 갖는다.",
+      "answerPrincipleId": "PA",
+      "optionPrincipleIds": [
+        "PA",
+        "CL",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "PA",
+        "excerptCue": "준비, 계획 및 실행 등 업무전반에 대한 주인의식과 책임감을 갖고"
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 PA 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-17",
+      "role": "employee",
+      "prompt": "조직 구성원 사이에서 제안, 권고 및 우려사항을 경청하고 의견을 구한다.",
+      "answerPrincipleId": "CO",
+      "optionPrincipleIds": [
+        "CO",
+        "WP",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "CO",
+        "excerptCue": "제안, 권고 및 우려사항 등에 대하여 경청하며 적극적으로 의견을 구하여야 한다."
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 CO 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-18",
+      "role": "employee",
+      "prompt": "동료의 아이디어, 건의, 질문이나 다른 견해를 적극 경청하고 수용한다.",
+      "answerPrincipleId": "WE",
+      "optionPrincipleIds": [
+        "WE",
+        "PI",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "WE",
+        "excerptCue": "아이디어, 제안 및 건의 사항, 질문이나 서로 달리하는 견해 등을 적극 경청하고 수용"
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 WE 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-19",
+      "role": "employee",
+      "prompt": "벤치마킹에 적극 참여하고 결과를 업무 개선에 활용한다.",
+      "answerPrincipleId": "CL",
+      "optionPrincipleIds": [
+        "CL",
+        "RC",
+        "QA"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "CL",
+        "excerptCue": "벤치마킹에 적극 참여하고 결과를 활용하여 업무를 개선할 수 있도록 노력"
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 CL 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-20",
+      "role": "employee",
+      "prompt": "발견된 문제의 기준과 실제의 차이(GAP)를 분석·진단하여 해결방안을 찾는다.",
+      "answerPrincipleId": "PI",
+      "optionPrincipleIds": [
+        "PI",
+        "CO",
+        "WE"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "PI",
+        "excerptCue": "기준과의 차이(GAP)를 정확히 분석 및 진단하여 올바른 해결방안을 강구"
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 PI 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    },
+    {
+      "id": "ROLE-21",
+      "role": "employee",
+      "prompt": "안전에 대한 우려나 제안을 제기하는 것을 자신의 책무이자 권리로 인식한다.",
+      "answerPrincipleId": "RC",
+      "optionPrincipleIds": [
+        "RC",
+        "LA",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "RC",
+        "excerptCue": "제기하는 것은 종사자의 책무이자 권리임을 인식하고 적극적으로 참여"
+      },
+      "explanation": "제공된 employee 행동규범에서 이 행동은 RC 원칙 아래 수록되어 있습니다. 관련된 다른 원칙이 있을 수 있으나 이 퀴즈는 원문 분류를 묻습니다."
+    }
+  ]
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), framework=JSON.parse($('framework').textContent), roles=JSON.parse($('roledata').textContent);
+const principles=framework.principles, byId=Object.fromEntries(principles.map(x=>[x.id,x])),attrs=principles.flatMap(p=>p.attributes.map(a=>({...a,parent:p.id}))), attrById=Object.fromEntries(attrs.map(a=>[a.id,a]));
+const aliases={senior:'고급관리자',middle:'중간관리자',junior:'초급관리자',employee:'종사자'}, modes={principle:'PRINCIPLE MATCH',attribute:'ATTRIBUTE RUSH',role:'ROLE DECODER'};
+const labelP=id=>byId[id].id+' · '+byId[id].title, labelA=id=>attrById[id].id+' · '+attrById[id].title;
+let state=null, interval=null, between=null;
+function shuffled(a,seed){let v=a.slice(),s=seed>>>0;for(let i=v.length-1;i>0;i--){s=(1664525*s+1013904223)>>>0;let j=s%(i+1);[v[i],v[j]]=[v[j],v[i]]}return v}
+function deck(mode){
+ if(mode==='role')return shuffled(roles.questions,20261231).map((r,i)=>({id:r.id,prompt:aliases[r.role]+' 행동규범\n'+r.prompt,question:'이 행동은 제공된 원문의 어느 원칙에 속할까요?',answer:r.answerPrincipleId,options:shuffled(r.optionPrincipleIds,i+2026).map(x=>({id:x,text:labelP(x)})),explanation:r.explanation}));
+ return shuffled(attrs,20261231).map((a,i)=>{
+  if(mode==='principle'){const ids=[a.parent,...shuffled(principles.map(p=>p.id).filter(x=>x!==a.parent),i+145).slice(0,2)];return{id:'P-'+a.id,prompt:'['+a.title+']',question:'이 속성은 어떤 원칙에 속할까요?',answer:a.parent,options:shuffled(ids,i+2026).map(x=>({id:x,text:labelP(x)})),explanation:a.id+' '+a.title+' · '+a.definition}}
+  const neighbors=byId[a.parent].attributes.filter(x=>x.id!==a.id).map(x=>x.id), extras=attrs.filter(x=>x.parent!==a.parent).map(x=>x.id), ids=[a.id,...shuffled(neighbors,i+147).slice(0,2)];if(ids.length<3)ids.push(...shuffled(extras,i+98).slice(0,3-ids.length));
+  return{id:'A-'+a.id,prompt:a.definition,question:'이 설명에 해당하는 속성은 무엇일까요?',answer:a.id,options:shuffled(ids,i+2027).map(x=>({id:x,text:labelA(x)})),explanation:a.id+' '+a.title+' · '+a.definition};
+ })
+}
+function screen(id){for(const x of ['home','play','results'])$(x).classList.toggle('off',x!==id)}
+function start(mode){let d=Number($('seconds').value);if(!Number.isFinite(d)||d<15||d>300||!Number.isInteger(d)){$('seconds').focus();alert('15~300초 사이의 정수를 입력해 주세요.');return}state={mode,deck:deck(mode),duration:d,deadline:performance.now()+d*1000,index:0,correct:0,streak:0,records:[],locked:false,done:false};screen('play');$('modeLabel').textContent=modes[mode];update();showQuestion();interval=setInterval(update,100)}
+function update(){if(!state||state.done)return;let t=Math.max(0,state.deadline-performance.now());$('timer').textContent=String(Math.ceil(t/1000));$('bar').firstElementChild.style.width=(100*t/(state.duration*1000))+'%';$('bar').classList.toggle('low',t<10000);$('correct').textContent=state.correct;$('streak').textContent=state.streak;if(t<=0)finish()}
+function showQuestion(){if(!state||state.done)return;if(state.index>=state.deck.length){finish();return}state.locked=false;const q=state.deck[state.index];$('index').textContent='문제 '+(state.index+1)+' / '+state.deck.length;$('question').textContent=q.prompt+'\n\n'+q.question;$('feedback').textContent='';$('feedback').className='hint';$('choices').replaceChildren();q.options.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.dataset.choice=o.id;const key=document.createElement('span');key.className='key';key.textContent=String(i+1);const txt=document.createElement('span');txt.textContent=o.text;b.append(key,txt);b.addEventListener('click',()=>answer(o.id));$('choices').append(b)});$('skip').disabled=false;$('question').focus({preventScroll:true})}
+function answer(id){if(!state||state.done||state.locked)return;if(performance.now()>=state.deadline){finish();return}state.locked=true;const q=state.deck[state.index],correct=id===q.answer;state.records.push({q,id,correct});if(correct){state.correct++;state.streak++}else{state.streak=0}const f=$('feedback');f.className='hint '+(correct?'ok':'wrong');f.textContent=correct?'정확합니다!':id?'다시 확인해 볼 개념입니다.':'다음 문제로 이동합니다.';for(const b of $('choices').children){b.disabled=true;if(b.dataset.choice===q.answer)b.classList.add('ok');else if(b.dataset.choice===id)b.classList.add('wrong')}$('skip').disabled=true;update();if(state.done)return;between=setTimeout(()=>{state.index++;showQuestion()},650)}
+function finish(){if(!state||state.done)return;state.done=true;clearInterval(interval);clearTimeout(between);screen('results');$('finalScore').textContent=state.correct+' 정답';const n=state.records.length;$('summary').textContent='응답 '+n+'문제 · 정확도 '+(n?Math.round(state.correct*100/n):0)+'% · '+modes[state.mode];$('review').replaceChildren();if(!n){$('review').textContent='제출된 답변이 없습니다. 다시 연습해 보세요.';return}for(const rec of state.records){const item=document.createElement('div');item.className='review';const b=document.createElement('b');b.textContent=(rec.correct?'✓ 정답':'다시 볼 개념')+' · '+rec.q.id;const p=document.createElement('p');p.textContent=rec.q.prompt;const e=document.createElement('p');e.textContent=rec.q.explanation;item.append(b,p,e);$('review').append(item)}}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>start(b.dataset.mode)));$('skip').addEventListener('click',()=>answer(null));$('exit').addEventListener('click',finish);$('again').addEventListener('click',()=>screen('home'));document.addEventListener('keydown',e=>{if(!state||state.done||state.locked||$('play').classList.contains('off'))return;if(['1','2','3'].includes(e.key)){let o=state.deck[state.index].options[Number(e.key)-1];if(o){e.preventDefault();answer(o.id)}}});
+</script></body></html>
