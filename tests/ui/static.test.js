@@ -279,3 +279,8 @@ test('navy pages keep dark muted text inside white cards (contrast) and use /api
 test('ghost buttons inside white cards on navy pages use dark text (skip button was invisible)', () => {
   assert.match(css, /\.theme-navy \.q-card \.btn-ghost[^{]*\{\s*color:\s*var\(--ink\)/);
 });
+
+test('white cards on navy pages: link cards and <summary> use dark-on-light colors (axe color-contrast)', () => {
+  assert.match(css, /\.theme-navy \.card:not\(\.card-navy\) details\.more > summary \{ color: var\(--blue\)/);
+  assert.match(css, /\.theme-navy a\.card:not\(\.card-navy\) \{ color: var\(--ink\)/);
+});

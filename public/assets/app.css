@@ -208,6 +208,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
 .choice-grid .check:has(input:checked) { border-color: var(--blue); background: var(--info-bg); }
 details.more > summary { min-height: var(--tap); display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--blue); }
 .theme-navy details.more > summary { color: var(--teal-on-navy); }
+.theme-navy .card:not(.card-navy) details.more > summary { color: var(--blue); } /* 흰 카드 안 펼침 제목(실제 브라우저 axe 점검) */
+.theme-navy a.card:not(.card-navy) { color: var(--ink); } /* 흰 카드 링크 안 제목이 남색 화면 링크색을 물려받던 문제(axe) */
 
 /* game cards in the teacher settings */
 .game-card { position: relative; display: block; cursor: pointer; border: 3px solid transparent; }
