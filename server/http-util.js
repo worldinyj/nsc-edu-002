@@ -146,7 +146,8 @@ export async function serveStatic(req, res, publicDir, pathname) {
   const headers = {
     'Content-Type': type,
     'Content-Length': st.size,
-    'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=300',
+    // 새 판을 올린 직후에도 옛 JS·CSS가 섞이지 않도록 모든 정적 파일은 매번 재검증한다(작은 파일이라 비용이 적음).
+    'Cache-Control': ext === '.svg' || ext === '.ico' ? 'public, max-age=300' : 'no-cache',
     'Last-Modified': st.mtime.toUTCString(),
   };
   res.writeHead(200, headers);

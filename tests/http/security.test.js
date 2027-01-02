@@ -248,3 +248,15 @@ test('/api/health는 /healthz와 같은 내용(브라우저용, Cloud Run이 /he
     assert.ok(b.json.contentLabel.length > 0);
   } finally { await d.close(); }
 });
+
+test('JS·CSS는 no-cache(새 판 반입 직후 옛 파일과 섞이지 않게)', async () => {
+  const d = await startApp();
+  try {
+    for (const p of ['/js/api.js', '/assets/app.css', '/index.html']) {
+      const r = await d.api('GET', p, { raw: true });
+      assert.equal(r.status, 200, p);
+      assert.equal(r.headers.get('cache-control'), 'no-cache', p);
+      await r.arrayBuffer();
+    }
+  } finally { await d.close(); }
+});
