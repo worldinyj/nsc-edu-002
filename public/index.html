@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0F172A">
+  <title>SAFETY BLITZ 60 · 60초 원자력안전문화 챌린지</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="module" src="/js/index.js"></script>
+</head>
+<body class="theme-navy">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div id="demo-banner" class="demo-banner" role="note" hidden></div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>SAFETY BLITZ 60 <small>NSC PLAY</small></a>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="mascot-slot" aria-hidden="true" title="캐릭터 자리(승인 에셋 대기)"></div>
+      <div class="stack">
+        <p class="eyebrow">60초 원자력안전문화 챌린지</p>
+        <h1 id="hero-title">10원칙·40속성을<br>게임으로 익혀요</h1>
+        <p class="muted">앱 설치도, 실명도 필요 없어요. 강사가 알려 준 코드만 있으면 바로 참가할 수 있어요.</p>
+      </div>
+    </section>
+
+    <div class="entry-grid">
+      <section class="card entry" aria-labelledby="join-title">
+        <h2 id="join-title" class="entry-title">참가하기</h2>
+        <p class="muted small">화면의 QR을 찍거나, 강사가 불러 주는 6자리 코드를 넣으세요.</p>
+        <form id="join-form" class="stack" novalidate>
+          <div class="field">
+            <label for="join-code">참가 코드</label>
+            <input id="join-code" class="input input-code" name="code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABC123" aria-describedby="join-hint join-error">
+            <p id="join-hint" class="field-hint">영문 대문자와 숫자 6자리예요. 0·O·1·I는 쓰지 않아요.</p>
+            <p id="join-error" class="field-error" role="alert" hidden></p>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit">입장하기</button>
+        </form>
+      </section>
+
+      <a class="card entry card-flat" href="/teacher.html">
+        <span class="entry-title">강사 시작</span>
+        <span class="muted small">강사 키로 로그인해 게임을 고르고, 프로젝터에 QR과 코드를 띄워요.</span>
+        <span class="btn btn-secondary">강사 화면 열기</span>
+      </a>
+
+      <a class="card entry card-flat" href="/practice.html">
+        <span class="entry-title">혼자 연습 <small class="muted">(시간 제한 없음)</small></span>
+        <span class="muted small">시간 압박 없이 한 문제씩 풀고 바로 해설을 봐요. 수업에 한 번 참가한 기기에서 쓸 수 있어요.</span>
+        <span class="btn btn-secondary">연습 시작</span>
+      </a>
+    </div>
+
+    <p class="learning-note center" id="learning-note">점수는 기억 게임의 결과일 뿐이에요. 안전문화 수준이나 업무·인사 평가와 관계없어요.</p>
+  </main>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

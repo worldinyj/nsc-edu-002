@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="robots" content="noindex">
+  <title>프로젝터 · SAFETY BLITZ 60</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="module" src="/js/projector.js"></script>
+</head>
+<body class="theme-navy projector">
+  <div id="net-banner" class="net-banner" role="status" hidden>
+    <span data-net-msg></span>
+    <button type="button" class="btn btn-secondary">다시 연결</button>
+  </div>
+  <div class="stage">
+    <div class="stage-inner">
+      <header class="pj-top">
+        <span class="brand"><span class="brand-mark" aria-hidden="true"></span>SAFETY BLITZ 60</span>
+        <span id="demo-banner" class="demo-banner" role="note" hidden></span>
+        <span id="pj-mini" class="pj-join-mini" hidden>참가 코드 <span id="pj-mini-code" class="num"></span> · <span id="pj-mini-count" class="num">0</span>명</span>
+      </header>
+
+      <main id="main" class="pj-body">
+        <!-- manual entry -->
+        <section data-screen="entry" hidden class="pj-col" aria-labelledby="entry-h">
+          <div class="pj-card-navy stack">
+            <h1 id="entry-h" class="pj-title">프로젝터 연결</h1>
+            <p class="pj-sub">강사 화면의 '프로젝터 열기'로 열면 자동으로 연결돼요. 안 되면 강사 화면에 있는 프로젝터 코드를 붙여 넣으세요.</p>
+            <form id="entry-form" class="stack" novalidate>
+              <div class="field">
+                <label for="pj-token" class="pj-label">프로젝터 코드</label>
+                <input id="pj-token" class="input" autocomplete="off" spellcheck="false">
+              </div>
+              <p id="entry-error" class="field-error" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-lg">연결하기</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- lobby -->
+        <section data-screen="lobby" hidden class="pj-body" aria-labelledby="lobby-h">
+          <div id="pj-qr" class="pj-qr"></div>
+          <div class="pj-col">
+            <h1 id="lobby-h" class="pj-label">휴대폰 카메라로 QR을 찍거나, 코드를 넣으세요</h1>
+            <p id="pj-code" class="pj-code num"></p>
+            <p id="pj-url" class="pj-url"></p>
+            <p class="pj-sub">앱 설치·실명 필요 없어요 · 별명 표시는 선택이에요</p>
+            <p><span id="pj-count" class="pj-count num">0</span> <span class="pj-sub">명 입장</span></p>
+            <div id="pj-lobby-extra" class="pj-card-navy stack"></div>
+          </div>
+        </section>
+
+        <!-- countdown -->
+        <section data-screen="countdown" hidden class="pj-col center-screen" aria-labelledby="cd-h">
+          <p id="cd-h" class="pj-title"></p>
+          <p id="pj-cd" class="pj-countdown">3</p>
+          <p class="pj-sub">정답은 끝난 뒤에 함께 봐요</p>
+        </section>
+
+        <!-- playing -->
+        <section data-screen="play" hidden class="pj-body" aria-labelledby="play-h">
+          <div class="pj-col center-screen">
+            <div id="pj-ring"></div>
+          </div>
+          <div class="pj-col center-screen">
+            <h1 id="play-h" class="pj-title"></h1>
+            <p id="pj-urgent" class="urgent-cue pj-urgent" hidden>10초 남음</p>
+            <p class="pj-live">모두 푼 사람 <span id="pj-fin" class="num">0</span> <span class="pj-sub">/ <span id="pj-total" class="num">0</span>명</span></p>
+            <p class="pj-live">응답 시작 <span id="pj-ans" class="num">0</span> <span class="pj-sub">명</span></p>
+            <p class="pj-note">화면에는 응답 수만 나와요. 점수와 정답은 마감 뒤에 공개돼요.</p>
+          </div>
+        </section>
+
+        <!-- locked -->
+        <section data-screen="locked" hidden class="pj-col center-screen" aria-labelledby="lock-h">
+          <h1 id="lock-h" class="pj-title">마감 · 집계 중</h1>
+          <p class="pj-sub">강사가 결과를 공개하면 여기에 나와요.</p>
+          <p class="pj-sub">가장 헷갈렸던 문제는 무엇이었나요?</p>
+        </section>
+
+        <!-- results -->
+        <section data-screen="results" hidden class="pj-col" aria-labelledby="res-h">
+          <h1 id="res-h" class="sr-only">결과</h1>
+          <div id="pj-results" class="pj-body"></div>
+        </section>
+
+        <!-- cancelled -->
+        <section data-screen="cancelled" hidden class="pj-col center-screen" aria-labelledby="can-h">
+          <h1 id="can-h" class="pj-title">이번 라운드는 취소됐어요</h1>
+          <p id="pj-can-reason" class="pj-sub"></p>
+          <p class="pj-sub">이번 라운드 점수는 기록되지 않아요.</p>
+        </section>
+
+        <!-- ended -->
+        <section data-screen="ended" hidden class="pj-col center-screen" aria-labelledby="end-h">
+          <h1 id="end-h" class="pj-title">수업이 끝났어요</h1>
+          <p class="pj-sub">참여해 주셔서 고마워요.</p>
+        </section>
+      </main>
+
+      <footer class="pj-foot">
+        <span class="pj-note">점수는 기억 게임의 결과일 뿐, 안전문화 수준이나 업무·인사 평가와 관계없어요.</span>
+        <span id="pj-pager" class="row" hidden>
+          <button id="pj-prev" type="button" class="btn btn-ghost">◀ 이전</button>
+          <span id="pj-page" class="num"></span>
+          <button id="pj-next" type="button" class="btn btn-ghost">다음 ▶</button>
+        </span>
+      </footer>
+    </div>
+  </div>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

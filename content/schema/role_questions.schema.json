@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/worldinyj/nsc-edu-002/content/schema/role_questions.schema.json",
+  "title": "SAFETY BLITZ 60 role_questions.json (직급별 행동규범 문항)",
+  "description": "TRD §3.2 계약. 추가 규칙(loader.js가 검사): optionPrincipleIds에 answerPrincipleId 포함, sourceRef.role == role, sourceRef.principleId == answerPrincipleId, 문항 ID·prompt 중복 금지, 모든 원칙 ID가 framework에 존재.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0"
+    },
+    "contentVersion": {
+      "$ref": "#/$defs/contentVersion"
+    },
+    "source": {
+      "description": "기존 형식 호환용"
+    },
+    "status": {
+      "description": "기존 형식 호환용"
+    },
+    "note": {
+      "description": "기존 형식 호환용"
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "contentVersion": {
+      "type": "object",
+      "description": "콘텐츠 버전·승인 메타(TRD §3.1). 없으면(기존 planning-docs 형식) 로더가 status=review, synthetic=false로 간주한다.",
+      "required": [
+        "id",
+        "status",
+        "synthetic",
+        "source",
+        "approvedBy",
+        "approvedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "review",
+            "approved",
+            "published"
+          ]
+        },
+        "synthetic": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "title",
+            "type",
+            "receivedAt",
+            "officialEdition"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "description": "user_supplied | synthetic | official 등"
+            },
+            "receivedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "officialEdition": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "note": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          }
+        },
+        "approvedBy": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "approvedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "approved",
+                  "published"
+                ]
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "approvedBy": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "approvedAt": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "question": {
+      "type": "object",
+      "required": [
+        "id",
+        "role",
+        "prompt",
+        "answerPrincipleId",
+        "optionPrincipleIds",
+        "attributeId",
+        "sourceRef",
+        "explanation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "role": {
+          "enum": [
+            "senior",
+            "middle",
+            "junior",
+            "employee"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "교육용 요약 문장"
+        },
+        "answerPrincipleId": {
+          "enum": [
+            "PA",
+            "QA",
+            "CO",
+            "LA",
+            "DM",
+            "WE",
+            "CL",
+            "PI",
+            "RC",
+            "WP"
+          ]
+        },
+        "optionPrincipleIds": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "PA",
+              "QA",
+              "CO",
+              "LA",
+              "DM",
+              "WE",
+              "CL",
+              "PI",
+              "RC",
+              "WP"
+            ]
+          }
+        },
+        "attributeId": {
+          "type": "null",
+          "description": "원문에 속성 매핑이 없으므로 항상 null"
+        },
+        "sourceRef": {
+          "type": "object",
+          "required": [
+            "role",
+            "principleId",
+            "excerptCue"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "role": {
+              "enum": [
+                "senior",
+                "middle",
+                "junior",
+                "employee"
+              ]
+            },
+            "principleId": {
+              "enum": [
+                "PA",
+                "QA",
+                "CO",
+                "LA",
+                "DM",
+                "WE",
+                "CL",
+                "PI",
+                "RC",
+                "WP"
+              ]
+            },
+            "excerptCue": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reviewStatus": {
+          "enum": [
+            "draft",
+            "review",
+            "approved"
+          ],
+          "description": "없으면 review로 간주"
+        }
+      }
+    }
+  }
+}

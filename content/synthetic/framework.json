@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "1.0",
+  "contentVersion": {
+    "id": "fw-synthetic-2027-01-02",
+    "status": "review",
+    "synthetic": true,
+    "source": {
+      "title": "SAFETY BLITZ 60 개발용 합성 테스트 데이터",
+      "type": "synthetic",
+      "receivedAt": "2027-01-02",
+      "officialEdition": null,
+      "note": "구조(코드·개수)만 실제와 같고 모든 문구는 가짜 자리표시입니다. 교육에 사용하지 마세요."
+    },
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "principles": [
+    {
+      "id": "PA",
+      "number": 1,
+      "shortTitle": "[합성] 원칙 01",
+      "title": "[합성] 가상 원칙 문장 1 — 실제 원칙 아님",
+      "english": "Synthetic Principle 1",
+      "attributes": [
+        {
+          "id": "PA1",
+          "title": "[합성] 가상 속성 01",
+          "definition": "[합성 테스트 문장] 자리표시 설명 01번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "PA2",
+          "title": "[합성] 가상 속성 02",
+          "definition": "[합성 테스트 문장] 자리표시 설명 02번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "PA3",
+          "title": "[합성] 가상 속성 03",
+          "definition": "[합성 테스트 문장] 자리표시 설명 03번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        }
+      ]
+    },
+    {
+      "id": "QA",
+      "number": 2,
+      "shortTitle": "[합성] 원칙 02",
+      "title": "[합성] 가상 원칙 문장 2 — 실제 원칙 아님",
+      "english": "Synthetic Principle 2",
+      "attributes": [
+        {
+          "id": "QA1",
+          "title": "[합성] 가상 속성 04",
+          "definition": "[합성 테스트 문장] 자리표시 설명 04번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "QA2",
+          "title": "[합성] 가상 속성 05",
+          "definition": "[합성 테스트 문장] 자리표시 설명 05번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "QA3",
+          "title": "[합성] 가상 속성 06",
+          "definition": "[합성 테스트 문장] 자리표시 설명 06번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "QA4",
+          "title": "[합성] 가상 속성 07",
+          "definition": "[합성 테스트 문장] 자리표시 설명 07번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        }
+      ]
+    },
+    {
+      "id": "CO",
+      "number": 3,
+      "shortTitle": "[합성] 원칙 03",
+      "title": "[합성] 가상 원칙 문장 3 — 실제 원칙 아님",
+      "english": "Synthetic Principle 3",
+      "attributes": [
+        {
+          "id": "CO1",
+          "title": "[합성] 가상 속성 08",
+          "definition": "[합성 테스트 문장] 자리표시 설명 08번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "CO2",
+          "title": "[합성] 가상 속성 09",
+          "definition": "[합성 테스트 문장] 자리표시 설명 09번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "CO3",
+          "title": "[합성] 가상 속성 10",
+          "definition": "[합성 테스트 문장] 자리표시 설명 10번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "CO4",
+          "title": "[합성] 가상 속성 11",
+          "definition": "[합성 테스트 문장] 자리표시 설명 11번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        }
+      ]
+    },
+    {
+      "id": "LA",
+      "number": 4,
+      "shortTitle": "[합성] 원칙 04",
+      "title": "[합성] 가상 원칙 문장 4 — 실제 원칙 아님",
+      "english": "Synthetic Principle 4",
+      "attributes": [
+        {
+          "id": "LA1",
+          "title": "[합성] 가상 속성 12",
+          "definition": "[합성 테스트 문장] 자리표시 설명 12번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "LA2",
+          "title": "[합성] 가상 속성 13",
+          "definition": "[합성 테스트 문장] 자리표시 설명 13번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "LA3",
+          "title": "[합성] 가상 속성 14",
+          "definition": "[합성 테스트 문장] 자리표시 설명 14번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "LA4",
+          "title": "[합성] 가상 속성 15",
+          "definition": "[합성 테스트 문장] 자리표시 설명 15번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "LA5",
+          "title": "[합성] 가상 속성 16",
+          "definition": "[합성 테스트 문장] 자리표시 설명 16번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "LA6",
+          "title": "[합성] 가상 속성 17",
+          "definition": "[합성 테스트 문장] 자리표시 설명 17번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "LA7",
+          "title": "[합성] 가상 속성 18",
+          "definition": "[합성 테스트 문장] 자리표시 설명 18번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "LA8",
+          "title": "[합성] 가상 속성 19",
+          "definition": "[합성 테스트 문장] 자리표시 설명 19번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        }
+      ]
+    },
+    {
+      "id": "DM",
+      "number": 5,
+      "shortTitle": "[합성] 원칙 05",
+      "title": "[합성] 가상 원칙 문장 5 — 실제 원칙 아님",
+      "english": "Synthetic Principle 5",
+      "attributes": [
+        {
+          "id": "DM1",
+          "title": "[합성] 가상 속성 20",
+          "definition": "[합성 테스트 문장] 자리표시 설명 20번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "DM2",
+          "title": "[합성] 가상 속성 21",
+          "definition": "[합성 테스트 문장] 자리표시 설명 21번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "DM3",
+          "title": "[합성] 가상 속성 22",
+          "definition": "[합성 테스트 문장] 자리표시 설명 22번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        }
+      ]
+    },
+    {
+      "id": "WE",
+      "number": 6,
+      "shortTitle": "[합성] 원칙 06",
+      "title": "[합성] 가상 원칙 문장 6 — 실제 원칙 아님",
+      "english": "Synthetic Principle 6",
+      "attributes": [
+        {
+          "id": "WE1",
+          "title": "[합성] 가상 속성 23",
+          "definition": "[합성 테스트 문장] 자리표시 설명 23번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "WE2",
+          "title": "[합성] 가상 속성 24",
+          "definition": "[합성 테스트 문장] 자리표시 설명 24번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "WE3",
+          "title": "[합성] 가상 속성 25",
+          "definition": "[합성 테스트 문장] 자리표시 설명 25번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "WE4",
+          "title": "[합성] 가상 속성 26",
+          "definition": "[합성 테스트 문장] 자리표시 설명 26번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        }
+      ]
+    },
+    {
+      "id": "CL",
+      "number": 7,
+      "shortTitle": "[합성] 원칙 07",
+      "title": "[합성] 가상 원칙 문장 7 — 실제 원칙 아님",
+      "english": "Synthetic Principle 7",
+      "attributes": [
+        {
+          "id": "CL1",
+          "title": "[합성] 가상 속성 27",
+          "definition": "[합성 테스트 문장] 자리표시 설명 27번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "CL2",
+          "title": "[합성] 가상 속성 28",
+          "definition": "[합성 테스트 문장] 자리표시 설명 28번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "CL3",
+          "title": "[합성] 가상 속성 29",
+          "definition": "[합성 테스트 문장] 자리표시 설명 29번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "CL4",
+          "title": "[합성] 가상 속성 30",
+          "definition": "[합성 테스트 문장] 자리표시 설명 30번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        }
+      ]
+    },
+    {
+      "id": "PI",
+      "number": 8,
+      "shortTitle": "[합성] 원칙 08",
+      "title": "[합성] 가상 원칙 문장 8 — 실제 원칙 아님",
+      "english": "Synthetic Principle 8",
+      "attributes": [
+        {
+          "id": "PI1",
+          "title": "[합성] 가상 속성 31",
+          "definition": "[합성 테스트 문장] 자리표시 설명 31번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "PI2",
+          "title": "[합성] 가상 속성 32",
+          "definition": "[합성 테스트 문장] 자리표시 설명 32번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "PI3",
+          "title": "[합성] 가상 속성 33",
+          "definition": "[합성 테스트 문장] 자리표시 설명 33번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "PI4",
+          "title": "[합성] 가상 속성 34",
+          "definition": "[합성 테스트 문장] 자리표시 설명 34번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        }
+      ]
+    },
+    {
+      "id": "RC",
+      "number": 9,
+      "shortTitle": "[합성] 원칙 09",
+      "title": "[합성] 가상 원칙 문장 9 — 실제 원칙 아님",
+      "english": "Synthetic Principle 9",
+      "attributes": [
+        {
+          "id": "RC1",
+          "title": "[합성] 가상 속성 35",
+          "definition": "[합성 테스트 문장] 자리표시 설명 35번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "RC2",
+          "title": "[합성] 가상 속성 36",
+          "definition": "[합성 테스트 문장] 자리표시 설명 36번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        }
+      ]
+    },
+    {
+      "id": "WP",
+      "number": 10,
+      "shortTitle": "[합성] 원칙 10",
+      "title": "[합성] 가상 원칙 문장 10 — 실제 원칙 아님",
+      "english": "Synthetic Principle 10",
+      "attributes": [
+        {
+          "id": "WP1",
+          "title": "[합성] 가상 속성 37",
+          "definition": "[합성 테스트 문장] 자리표시 설명 37번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "WP2",
+          "title": "[합성] 가상 속성 38",
+          "definition": "[합성 테스트 문장] 자리표시 설명 38번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "WP3",
+          "title": "[합성] 가상 속성 39",
+          "definition": "[합성 테스트 문장] 자리표시 설명 39번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        },
+        {
+          "id": "WP4",
+          "title": "[합성] 가상 속성 40",
+          "definition": "[합성 테스트 문장] 자리표시 설명 40번입니다. 실제 교육 내용이 아닙니다.",
+          "summary": null
+        }
+      ]
+    }
+  ]
+}

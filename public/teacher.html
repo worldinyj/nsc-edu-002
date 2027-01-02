@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="robots" content="noindex">
+  <title>강사 · SAFETY BLITZ 60</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="module" src="/js/teacher.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div id="demo-banner" class="demo-banner" role="note" hidden></div>
+  <div id="net-banner" class="net-banner" role="status" hidden>
+    <span data-net-msg></span>
+    <button type="button" class="btn btn-secondary">지금 다시 시도</button>
+  </div>
+  <header class="topbar wrap wrap-wide">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>SAFETY BLITZ 60 <small>강사</small></a>
+    <button id="logout-btn" type="button" class="btn btn-ghost" hidden>로그아웃</button>
+  </header>
+
+  <main id="main" class="wrap wrap-wide">
+    <!-- login -->
+    <section data-screen="login" hidden aria-labelledby="login-h">
+      <div class="card stack wrap">
+        <p class="eyebrow">강사 시작</p>
+        <h1 id="login-h">강사 키로 로그인</h1>
+        <p class="muted small">강사 키는 이 화면의 메모리에서만 쓰고 저장하지 않아요. 로그인 정보는 이 탭을 닫으면 사라져요.</p>
+        <form id="login-form" class="stack" novalidate>
+          <div class="field">
+            <label for="teacher-key">강사 키</label>
+            <input id="teacher-key" class="input" type="password" autocomplete="off" spellcheck="false" required>
+          </div>
+          <p id="login-error" class="field-error" role="alert" hidden></p>
+          <button id="login-btn" class="btn btn-primary btn-lg btn-block" type="submit">로그인</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- setup: choose game and settings -->
+    <section data-screen="setup" hidden aria-labelledby="setup-h">
+      <div class="stack-lg">
+        <div class="stack">
+          <p class="eyebrow">1단계 · 게임 고르기</p>
+          <h1 id="setup-h">어떤 게임으로 시작할까요?</h1>
+          <p class="muted">권장 편성: QR 입장 1분 + 게임 1분 + 해설 30~60초. 세 게임을 이어 하면 6~8분이에요.</p>
+        </div>
+        <form id="setup-form" class="stack-lg" novalidate>
+          <div id="setup-fields"></div>
+          <p id="setup-error" class="field-error" role="alert" hidden></p>
+          <button id="create-btn" class="btn btn-primary btn-lg" type="submit">수업 열기 (QR·코드 만들기)</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- console -->
+    <section data-screen="console" hidden aria-labelledby="console-h">
+      <h1 id="console-h" class="sr-only">수업 진행</h1>
+      <div class="console">
+        <div class="stack-lg">
+          <div class="card stack" id="round-card" aria-labelledby="round-h">
+            <div class="row row-between">
+              <h2 id="round-h">라운드 진행</h2>
+              <span id="round-state" class="state-badge">라운드 없음</span>
+            </div>
+            <p id="round-mode" class="muted"></p>
+            <div class="row" id="timer-row" hidden>
+              <div id="t-ring"></div>
+              <div class="stack">
+                <p id="t-urgent" class="urgent-cue" hidden>10초 남음</p>
+                <p class="small muted">타이머는 서버 시각 기준이에요.</p>
+              </div>
+            </div>
+            <div class="live-grid" id="live-grid" aria-live="polite"></div>
+            <p class="small muted">진행 중에는 응답 수만 보여요. 정답·개인 점수는 보이지 않아요.</p>
+            <div class="actions" id="round-actions"></div>
+            <div class="note" id="talk-tip"></div>
+          </div>
+
+          <div class="card stack" id="results-card" hidden aria-labelledby="results-h">
+            <div class="row row-between">
+              <h2 id="results-h">결과 요약</h2>
+              <span id="results-flag" class="tag"></span>
+            </div>
+            <div id="results-body" class="stack"></div>
+          </div>
+
+          <div class="card stack" aria-labelledby="next-h">
+            <h2 id="next-h">다음 라운드 설정</h2>
+            <p class="note">설정을 바꾸면 <strong>다음 라운드부터</strong> 적용돼요. 진행 중인 라운드의 문항·시간은 바뀌지 않아요.</p>
+            <form id="next-form" class="stack-lg" novalidate>
+              <div id="next-fields"></div>
+              <p id="next-error" class="field-error" role="alert" hidden></p>
+              <button id="next-save" class="btn btn-secondary" type="submit">다음 라운드 설정 저장</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="stack-lg">
+          <div class="card stack" aria-labelledby="join-h">
+            <div class="row row-between">
+              <h2 id="join-h">참가 안내</h2>
+              <span class="pill"><span class="dot" aria-hidden="true"></span>참가 <strong id="player-count" class="num">0</strong>명</span>
+            </div>
+            <div class="join-panel">
+              <div id="qr-box" class="qr-box"></div>
+              <div class="stack">
+                <p class="small muted">입장 코드 (소리 내어 불러 주세요)</p>
+                <p id="join-code" class="code-big num">------</p>
+                <p class="small"><span class="muted">주소</span> <span id="join-url"></span></p>
+              </div>
+            </div>
+            <div class="actions">
+              <a id="projector-link" class="btn btn-primary" href="/projector.html" target="_blank" rel="noopener">프로젝터 열기 (새 창)</a>
+              <button id="copy-join" type="button" class="btn btn-secondary">참가 주소 복사</button>
+            </div>
+            <details class="more">
+              <summary>프로젝터 화면이 비어 있나요? (수동 코드)</summary>
+              <div class="stack">
+                <p class="small muted">미리보기 창 등에서 주소의 #뒷부분이 사라지면, 프로젝터 화면의 '프로젝터 코드 입력'에 아래 코드를 붙여 넣으세요. 이 코드는 참가자에게 보여 주지 마세요.</p>
+                <p id="projector-token" class="token-box"></p>
+                <button id="copy-projector" type="button" class="btn btn-secondary">프로젝터 코드 복사</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="card stack" aria-labelledby="practice-h">
+            <h2 id="practice-h">대기실 연습 문제</h2>
+            <p class="small muted">대기하는 동안 채점하지 않는 연습 문제 1개를 참가자 화면과 프로젝터에 띄워요.</p>
+            <label class="check" for="practice-on">
+              <input id="practice-on" type="checkbox">
+              <span>연습 문제 보이기</span>
+            </label>
+          </div>
+
+          <div class="card stack" aria-labelledby="session-h">
+            <h2 id="session-h">수업 관리</h2>
+            <ul id="history" class="history" aria-label="라운드 기록"></ul>
+            <div class="actions">
+              <button id="csv-btn" type="button" class="btn btn-secondary">익명 집계 CSV 내려받기</button>
+              <button id="end-btn" type="button" class="btn btn-danger">수업 끝내기</button>
+            </div>
+            <p class="small muted">CSV에는 라운드·문항별 익명 집계만 있어요. 소규모 그룹 숨김 규칙이 적용돼요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ended -->
+    <section data-screen="ended" hidden aria-labelledby="ended-h">
+      <div class="card stack wrap">
+        <h1 id="ended-h">수업을 끝냈어요</h1>
+        <p class="muted">참가자·프로젝터 연결이 모두 닫혔어요.</p>
+        <div class="actions">
+          <button id="ended-csv" type="button" class="btn btn-secondary">익명 집계 CSV 내려받기</button>
+          <button id="new-session" type="button" class="btn btn-primary">새 수업 열기</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="loading" class="center muted">불러오는 중…</p>
+  </main>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

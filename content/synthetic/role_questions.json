@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0",
+  "contentVersion": {
+    "id": "role-synthetic-2027-01-02",
+    "status": "review",
+    "synthetic": true,
+    "source": {
+      "title": "SAFETY BLITZ 60 개발용 합성 테스트 데이터",
+      "type": "synthetic",
+      "receivedAt": "2027-01-02",
+      "officialEdition": null,
+      "note": "구조(코드·개수)만 실제와 같고 모든 문구는 가짜 자리표시입니다. 교육에 사용하지 마세요."
+    },
+    "approvedBy": null,
+    "approvedAt": null
+  },
+  "questions": [
+    {
+      "id": "SYN-ROLE-01",
+      "role": "senior",
+      "prompt": "[합성 테스트 문항 01] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "PA",
+      "optionPrincipleIds": [
+        "PA",
+        "WE",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "PA",
+        "excerptCue": "[합성] 가상 단서 01"
+      },
+      "explanation": "[합성 해설 01] 테스트용 가짜 해설입니다. 정답 코드는 PA입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-02",
+      "role": "senior",
+      "prompt": "[합성 테스트 문항 02] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "LA",
+      "optionPrincipleIds": [
+        "LA",
+        "QA",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "LA",
+        "excerptCue": "[합성] 가상 단서 02"
+      },
+      "explanation": "[합성 해설 02] 테스트용 가짜 해설입니다. 정답 코드는 LA입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-03",
+      "role": "senior",
+      "prompt": "[합성 테스트 문항 03] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "RC",
+      "optionPrincipleIds": [
+        "RC",
+        "DM",
+        "QA"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "senior",
+        "principleId": "RC",
+        "excerptCue": "[합성] 가상 단서 03"
+      },
+      "explanation": "[합성 해설 03] 테스트용 가짜 해설입니다. 정답 코드는 RC입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-04",
+      "role": "middle",
+      "prompt": "[합성 테스트 문항 04] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "CO",
+      "optionPrincipleIds": [
+        "CO",
+        "PI",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "CO",
+        "excerptCue": "[합성] 가상 단서 04"
+      },
+      "explanation": "[합성 해설 04] 테스트용 가짜 해설입니다. 정답 코드는 CO입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-05",
+      "role": "middle",
+      "prompt": "[합성 테스트 문항 05] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "WE",
+      "optionPrincipleIds": [
+        "WE",
+        "QA",
+        "CL"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "WE",
+        "excerptCue": "[합성] 가상 단서 05"
+      },
+      "explanation": "[합성 해설 05] 테스트용 가짜 해설입니다. 정답 코드는 WE입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-06",
+      "role": "middle",
+      "prompt": "[합성 테스트 문항 06] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "DM",
+      "optionPrincipleIds": [
+        "DM",
+        "LA",
+        "PA"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "middle",
+        "principleId": "DM",
+        "excerptCue": "[합성] 가상 단서 06"
+      },
+      "explanation": "[합성 해설 06] 테스트용 가짜 해설입니다. 정답 코드는 DM입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-07",
+      "role": "junior",
+      "prompt": "[합성 테스트 문항 07] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "CL",
+      "optionPrincipleIds": [
+        "CL",
+        "QA",
+        "DM"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "CL",
+        "excerptCue": "[합성] 가상 단서 07"
+      },
+      "explanation": "[합성 해설 07] 테스트용 가짜 해설입니다. 정답 코드는 CL입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-08",
+      "role": "junior",
+      "prompt": "[합성 테스트 문항 08] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "PI",
+      "optionPrincipleIds": [
+        "PI",
+        "CO",
+        "RC"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "PI",
+        "excerptCue": "[합성] 가상 단서 08"
+      },
+      "explanation": "[합성 해설 08] 테스트용 가짜 해설입니다. 정답 코드는 PI입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-09",
+      "role": "junior",
+      "prompt": "[합성 테스트 문항 09] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "QA",
+      "optionPrincipleIds": [
+        "QA",
+        "WE",
+        "WP"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "junior",
+        "principleId": "QA",
+        "excerptCue": "[합성] 가상 단서 09"
+      },
+      "explanation": "[합성 해설 09] 테스트용 가짜 해설입니다. 정답 코드는 QA입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-10",
+      "role": "employee",
+      "prompt": "[합성 테스트 문항 10] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "WP",
+      "optionPrincipleIds": [
+        "WP",
+        "CL",
+        "PI"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "WP",
+        "excerptCue": "[합성] 가상 단서 10"
+      },
+      "explanation": "[합성 해설 10] 테스트용 가짜 해설입니다. 정답 코드는 WP입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-11",
+      "role": "employee",
+      "prompt": "[합성 테스트 문항 11] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "PA",
+      "optionPrincipleIds": [
+        "PA",
+        "CO",
+        "LA"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "PA",
+        "excerptCue": "[합성] 가상 단서 11"
+      },
+      "explanation": "[합성 해설 11] 테스트용 가짜 해설입니다. 정답 코드는 PA입니다.",
+      "reviewStatus": "review"
+    },
+    {
+      "id": "SYN-ROLE-12",
+      "role": "employee",
+      "prompt": "[합성 테스트 문항 12] 가상 행동 자리표시 문장입니다(실제 행동규범 아님).",
+      "answerPrincipleId": "RC",
+      "optionPrincipleIds": [
+        "RC",
+        "LA",
+        "WE"
+      ],
+      "attributeId": null,
+      "sourceRef": {
+        "role": "employee",
+        "principleId": "RC",
+        "excerptCue": "[합성] 가상 단서 12"
+      },
+      "explanation": "[합성 해설 12] 테스트용 가짜 해설입니다. 정답 코드는 RC입니다.",
+      "reviewStatus": "review"
+    }
+  ]
+}

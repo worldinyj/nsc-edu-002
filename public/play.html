@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0F172A">
+  <title>참가 · SAFETY BLITZ 60</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="module" src="/js/play.js"></script>
+</head>
+<body class="theme-navy">
+  <div id="demo-banner" class="demo-banner" role="note" hidden></div>
+  <div id="net-banner" class="net-banner" role="status" hidden>
+    <span data-net-msg></span>
+    <button type="button" class="btn btn-secondary">지금 다시 시도</button>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>SAFETY BLITZ 60</a>
+    <span id="me-alias" class="pill" hidden></span>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- join -->
+    <section data-screen="join" hidden aria-labelledby="join-h">
+      <div class="card stack">
+        <p class="eyebrow">참가하기</p>
+        <h1 id="join-h">수업에 입장해요</h1>
+        <p class="muted small">실명은 필요 없어요. 입장하면 "푸른별 07" 같은 별명이 자동으로 정해져요.</p>
+        <form id="join-form" class="stack" novalidate>
+          <div class="field" id="code-field">
+            <label for="join-code">참가 코드</label>
+            <input id="join-code" class="input input-code" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABC123" aria-describedby="code-hint">
+            <p id="code-hint" class="field-hint">강사가 불러 주는 6자리 코드예요. 0·O·1·I는 쓰지 않아요.</p>
+          </div>
+          <div id="code-ready" class="note" hidden></div>
+          <label class="check" for="consent">
+            <input id="consent" type="checkbox">
+            <span>결과 화면에 내 별명 표시 허용 <span class="muted small">(선택 · 1위일 때만 프로젝터에 보여요. 나중에 끌 수 있어요)</span></span>
+          </label>
+          <details class="more">
+            <summary>별명 직접 정하기 (선택)</summary>
+            <div class="field">
+              <label for="alias">별명</label>
+              <input id="alias" class="input" maxlength="12" autocomplete="off" spellcheck="false" aria-describedby="alias-hint">
+              <p id="alias-hint" class="field-hint">한글·영문·숫자 12자까지. 실명·사번은 넣지 마세요. 비워 두면 자동 별명을 써요.</p>
+            </div>
+          </details>
+          <p id="join-error" class="field-error" role="alert" hidden></p>
+          <button id="join-btn" class="btn btn-primary btn-lg btn-block" type="submit">입장하기</button>
+        </form>
+      </div>
+      <div id="resume-box" class="card card-navy stack" hidden>
+        <p>이 기기에서 참가하던 수업이 있어요.</p>
+        <button id="resume-btn" type="button" class="btn btn-secondary btn-block">이전 수업으로 돌아가기</button>
+      </div>
+    </section>
+
+    <!-- lobby -->
+    <section data-screen="lobby" hidden aria-labelledby="lobby-h">
+      <div class="stack-lg">
+        <div class="center-screen">
+          <div class="mascot-slot" aria-hidden="true"></div>
+          <h1 id="lobby-h" data-focus>입장 완료!</h1>
+          <p id="lobby-alias" class="pill"></p>
+          <p id="lobby-msg" class="muted">강사가 시작하면 3초 카운트다운 뒤에 문제가 나와요.</p>
+          <p class="pill"><span class="dot dot-pulse" aria-hidden="true"></span><span id="lobby-wait">다음 라운드를 기다리는 중</span></p>
+        </div>
+        <div id="lobby-game" class="card stack" hidden></div>
+        <div id="practice-card" class="q-card" hidden></div>
+        <div id="last-result-box" hidden>
+          <button id="last-result-btn" type="button" class="btn btn-ghost btn-block">지난 라운드 내 결과 다시 보기</button>
+        </div>
+        <div class="card card-navy stack">
+          <h2 class="small">내 설정</h2>
+          <label class="check" for="consent-lobby">
+            <input id="consent-lobby" type="checkbox" data-consent>
+            <span>결과 화면에 내 별명 표시 허용</span>
+          </label>
+          <label class="check" for="fx-vibrate">
+            <input id="fx-vibrate" type="checkbox">
+            <span>진동 사용 <span class="muted small">(지원 기기만)</span></span>
+          </label>
+          <label class="check" for="fx-sound">
+            <input id="fx-sound" type="checkbox">
+            <span>효과음 사용 <span class="muted small">(카운트다운에 작은 소리)</span></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- countdown -->
+    <section data-screen="countdown" hidden aria-labelledby="cd-h">
+      <div class="center-screen">
+        <h1 id="cd-h" class="sr-only">곧 시작해요</h1>
+        <p id="cd-game" class="pill"></p>
+        <p id="cd-num" class="big-count" aria-live="assertive">3</p>
+        <p class="muted">화면에 문제가 나오면 바로 고르세요. 정답은 끝난 뒤에 알려 줘요.</p>
+      </div>
+    </section>
+
+    <!-- playing -->
+    <section data-screen="play" hidden aria-labelledby="play-h" class="play-shell">
+      <h1 id="play-h" class="sr-only">문제 풀이</h1>
+      <div class="hud">
+        <div id="play-ring"></div>
+        <div class="stack">
+          <p id="urgent" class="urgent-cue" hidden>10초 남음</p>
+          <p class="hud-progress"><strong id="prog-now" class="num">1</strong> / <span id="prog-total" class="num">0</span> 문항</p>
+          <p class="hud-progress">응답 <span id="prog-ans" class="num">0</span> · 건너뜀 <span id="prog-skip" class="num">0</span></p>
+        </div>
+      </div>
+      <div id="q-host"></div>
+      <p id="submit-status" class="submit-status" role="status" aria-live="polite"></p>
+      <div id="pending-box" class="note note-warn stack" hidden>
+        <p id="pending-msg">답을 보내는 중이에요. 서버 확인 전까지는 반영되지 않았어요.</p>
+        <button id="retry-btn" type="button" class="btn btn-secondary">다시 보내기</button>
+      </div>
+    </section>
+
+    <!-- finished (all answered) -->
+    <section data-screen="finished" hidden aria-labelledby="fin-h">
+      <div class="center-screen">
+        <h1 id="fin-h" data-focus>모든 문항을 풀었어요</h1>
+        <p class="muted">마감되면 결과를 볼 수 있어요. 잠시만 기다려 주세요.</p>
+        <p id="fin-count" class="pill"></p>
+        <div id="fin-ring"></div>
+      </div>
+    </section>
+
+    <!-- locked -->
+    <section data-screen="locked" hidden aria-labelledby="lock-h">
+      <div class="center-screen">
+        <h1 id="lock-h" data-focus>마감 · 집계 중</h1>
+        <p id="lock-msg" class="muted">서버가 답안을 모으고 있어요. 강사가 결과를 공개하면 내 결과가 나와요.</p>
+        <p class="pill"><span class="dot dot-pulse" aria-hidden="true"></span>결과 공개를 기다리는 중</p>
+      </div>
+    </section>
+
+    <!-- results -->
+    <section data-screen="results" hidden aria-labelledby="res-h">
+      <div class="stack-lg">
+        <div class="card stack">
+          <p class="eyebrow" id="res-game"></p>
+          <h1 id="res-h" data-focus>내 결과</h1>
+          <div id="res-stats" class="stat-row"></div>
+          <p id="res-badge" class="note" hidden></p>
+          <p class="learning-note">점수는 기억 게임의 결과일 뿐이에요. 안전문화 수준이나 업무·인사 평가와 관계없어요.</p>
+        </div>
+        <div class="card stack" id="res-principles-card">
+          <h2>원칙별 복습</h2>
+          <div id="res-principles" class="stack"></div>
+        </div>
+        <div class="card stack" id="res-review-card">
+          <h2>틀렸거나 건너뛴 문항</h2>
+          <div id="res-review" class="stack"></div>
+        </div>
+        <div class="card card-navy stack">
+          <label class="check" for="consent-results">
+            <input id="consent-results" type="checkbox" data-consent>
+            <span>결과 화면에 내 별명 표시 허용 <span class="muted small">(끄면 바로 반영돼요)</span></span>
+          </label>
+          <p class="pill"><span class="dot dot-pulse" aria-hidden="true"></span><span id="res-wait">다음 라운드를 기다리는 중</span></p>
+          <button id="res-back" type="button" class="btn btn-ghost btn-block" hidden>대기실로 돌아가기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- cancelled -->
+    <section data-screen="cancelled" hidden aria-labelledby="can-h">
+      <div class="center-screen">
+        <h1 id="can-h" data-focus>이번 라운드는 취소됐어요</h1>
+        <p id="can-reason" class="muted"></p>
+        <p class="muted">이번 라운드 점수는 기록되지 않아요. 강사가 새 라운드를 열면 자동으로 이어져요.</p>
+      </div>
+    </section>
+
+    <!-- ended -->
+    <section data-screen="ended" hidden aria-labelledby="end-h">
+      <div class="center-screen">
+        <h1 id="end-h" data-focus>수업이 끝났어요</h1>
+        <p class="muted">참여해 주셔서 고마워요. 헷갈렸던 항목은 혼자 연습으로 다시 볼 수 있어요.</p>
+        <a class="btn btn-secondary" href="/">처음 화면으로</a>
+      </div>
+    </section>
+
+    <!-- error -->
+    <section data-screen="error" hidden aria-labelledby="err-h">
+      <div class="center-screen">
+        <h1 id="err-h" data-focus>연결할 수 없어요</h1>
+        <p id="err-msg" class="muted"></p>
+        <button id="err-retry" type="button" class="btn btn-primary">코드 다시 넣기</button>
+      </div>
+    </section>
+
+    <p id="loading" class="center muted">불러오는 중…</p>
+  </main>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

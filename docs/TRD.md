@@ -148,7 +148,7 @@ ProjectorState = { sessionId, state, version, serverNow, joinCode, joinUrl, play
 4. 마감 후 새 응답 거부(`LOCKED`). 지난 라운드 ID는 `STALE_ROUND`.
 5. 토큰: HMAC-SHA256(`TOKEN_SECRET`, 미설정 시 기동 시 랜덤) 서명 `role.sessionId.subjectId.exp.sig`. 세션 종료 시 세션 epoch 증가로 전부 무효.
 6. 역할 분리: teacher / projector(읽기 전용, 세션 한정) / player(자기 정보만). 다른 세션 리소스 접근 시 403/404.
-7. 요청 제한: IP별 join 20/분, login 10/분, answer 10/초(플레이어별), 본문 크기 8KB.
+7. 요청 제한: IP별 join 200/분(교실이 한 공용 IP 뒤에 있는 경우 고려, `RATE_LIMIT_JOIN_PER_MIN`), login 10/분, answer 10/초(플레이어별), 본문 크기 8KB.
 8. 개인정보: 실명·사번·이메일 미수집. 별명은 자동 생성 기본, 직접 입력은 12자 이하·공백/특수문자 제한, 표시 동의(`showAlias`) 없으면 어디에도 노출 안 함. 로그에 토큰·별명 미기록.
 9. 보안 헤더: CSP(`default-src 'self'`; `frame-ancestors`는 `FRAME_ANCESTORS` 환경변수, 기본 `'self'`), `X-Content-Type-Options`, `Referrer-Policy: no-referrer`. 정적 JSON 공개 파일에 정답 포함 금지(테스트로 검사).
 10. 공동 1위: topScore>0인 동점자 전원. 전원 0점/무응답이면 `none:true`. 하위권·개인 점수는 프로젝터에 없음.
@@ -170,3 +170,17 @@ ProjectorState = { sessionId, state, version, serverNow, joinCode, joinUrl, play
 
 ## 8. 미구현·후속(Phase 1)
 Firestore/Firebase Auth 어댑터와 Security Rules, Emulator 시험, App Check, 콘텐츠 관리자 승인 화면, 보존기간 자동 삭제 배치. 본 문서의 Store 인터페이스(`server/store/index.js`: `get(sessionId)`, `put(session)`, `findByJoinCode(code)`, `list()`)에 맞춰 추가한다.
+
+## 9. 구현 중 확정된 세부(2027-01-02 통합)
+- optionId는 `o`+시드 기반 3자(base36), questionId는 `q`+순번+4자. 정답 코드에서 파생하지 않는다.
+- 덱은 `contentVersion`, `contentLabel`, `total`도 반환. `sourceRef.kind`(attribute|role_question) 포함.
+- `TeacherSession.settings`는 현재 라운드 설정, `nextRoundSettings`는 강사가 편집하는 다음 라운드 설정.
+- 소집단(participants < minGroupSize)이어도 공동 1위 카드(동의한 별명만)와 topScore는 표시. 분포·원칙별 비율·헷갈린 문항은 숨김.
+- 마감 이후에도 같은 멱등키 재전송은 최초 응답을 그대로 돌려준다(새 응답은 LOCKED 거부).
+- `qr.svg`는 `?t=` 토큰도 허용(이미지 태그 호환). CSP가 `blob:` 이미지를 막으므로 강사·프로젝터 화면은 SVG를 정리해 인라인 삽입.
+- `answeredCount`는 스킵 제외. 참여자(participants)는 마감 전 입장한 전원(무응답 포함).
+- 라운드 취소 시 해당 라운드 응답 삭제. 종료 세션은 24시간 후 메모리에서 제거.
+- 연습 응답(`practice/check`, `play/practice-answer`)은 `correctLabel`을 돌려준다(연습은 미채점·시간 제한 없음, 본인 세션 라운드 진행 중에는 거부).
+- file 저장소는 라운드 덱을 서버 스냅샷에 보관하고, 승인된 답변을 응답 전에 저널에 기록(kill -9 내구성, 전원 차단 내구성은 아님).
+- 요청 제한 기본: join 200/분/IP, `TRUST_PROXY=1`이면 X-Forwarded-For 사용.
+- 직급 디코더 실제 문항에는 QA·DM·WP 정답이 없어 해당 원칙만 고르면 빈 덱 오류(EMPTY_DECK).
