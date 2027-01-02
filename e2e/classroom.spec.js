@@ -75,8 +75,8 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
   await teacher.fill('#setup-dur', '15');
   await shot(teacher, '01-teacher-setup');
   await teacher.click('#create-btn');
-  await expect(teacher.locator('#join-code')).toHaveText(/^[A-Z2-9]{6}$/);
-  const code = (await teacher.locator('#join-code').textContent()).trim();
+  await expect(teacher.locator('#join-code')).toHaveText(/^[A-Z2-9]{3} [A-Z2-9]{3}$/); // 읽어 주기 쉽게 3+3 띄어 표시
+  const code = (await teacher.locator('#join-code').textContent()).replace(/\s/g, '');
   await expect(teacher.locator('#qr-box svg, #qr-box img')).toBeVisible();
   const projectorUrl = await teacher.locator('#projector-link').getAttribute('href');
   expect(projectorUrl).toContain('projector.html#t=');
@@ -87,7 +87,7 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
   watch(projector, 'projector', problems);
   await projector.goto(projectorUrl);
   await expect(screen(projector, 'lobby')).toBeVisible();
-  await expect(projector.locator('#pj-code')).toHaveText(code);
+  await expect(projector.locator('#pj-code')).toHaveText(`${code.slice(0, 3)} ${code.slice(3)}`);
   await expect(projector.locator('#pj-qr svg, #pj-qr img')).toBeVisible();
 
   // ---- 교육생: QR 주소로 입장 ----
@@ -100,6 +100,7 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
     await page.goto(`/j/${code}`);
     await expect(page).toHaveURL(new RegExp(`play\\.html\\?c=${code}`));
     await expect(page.locator('#join-code')).toHaveValue(code);
+    await expect(page.locator('#code-ready')).toBeVisible(); // 코드 확인됨 → 버튼 한 번으로 입장
     if (i % 3 !== 2) await page.check('#consent'); // 1/3은 별명 비공개
     await page.click('#join-btn');
     await expect(screen(page, 'lobby')).toBeVisible();
