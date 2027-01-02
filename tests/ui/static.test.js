@@ -268,3 +268,10 @@ test('copy guidelines: learning note present, no haste-reward or fear wording', 
     assert.ok(!all.includes(bad), `forbidden wording: ${bad}`);
   }
 });
+
+test('navy pages keep dark muted text inside white cards (contrast) and use /api/health', () => {
+  assert.match(css, /\.theme-navy \.card:not\(\.card-navy\) \.muted[^{]*\{\s*color:\s*var\(--ink-muted\)/, 'muted text in cards on navy pages must use --ink-muted');
+  const apiJs = read(join(PUB, 'js', 'api.js'));
+  assert.match(apiJs, /'\/api\/health'/, 'browser health check must use /api/health (Cloud Run intercepts /healthz)');
+  for (const f of files) assert.doesNotMatch(read(f), /fetch\(['"]\/healthz|get\(['"]\/healthz/, `${rel(f)} calls /healthz`);
+});

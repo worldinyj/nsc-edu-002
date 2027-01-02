@@ -104,7 +104,8 @@ export function createApp(config) {
   const routes = [];
   const route = (method, pattern, handler) => routes.push({ method, re: new RegExp('^' + pattern + '$'), handler });
 
-  route('GET', '/healthz', async (ctx) => {
+  // Cloud Run(구글 프런트엔드)은 /healthz처럼 z로 끝나는 경로를 가로채 404를 돌려준다. 브라우저는 /api/health를 쓴다.
+  const healthHandler = async (ctx) => {
     sendJson(ctx.res, 200, {
       ok: true,
       version: config.appVersion,
@@ -115,7 +116,9 @@ export function createApp(config) {
       teacherLogin: teacherLoginReady,
       contentAdmin: adminLoginReady,
     });
-  });
+  };
+  route('GET', '/healthz', healthHandler);
+  route('GET', '/api/health', healthHandler);
 
   route('POST', '/api/teacher/login', async (ctx) => {
     rate('login', ctx.ip);

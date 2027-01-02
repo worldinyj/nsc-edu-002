@@ -126,6 +126,7 @@ a { color: var(--blue); }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .muted { color: var(--ink-muted); }
 .theme-navy .muted { color: var(--on-navy-muted); }
+.theme-navy .card:not(.card-navy) .muted, .theme-navy .card:not(.card-navy) .learning-note, .theme-navy .card:not(.card-navy) .field-hint { color: var(--ink-muted); } /* 흰 카드 안에서는 어두운 보조 글자색(실제 브라우저 점검에서 대비 부족 발견) */
 .small { font-size: var(--t-s); }
 .center { text-align: center; }
 .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; }

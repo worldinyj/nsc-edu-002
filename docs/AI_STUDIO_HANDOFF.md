@@ -16,7 +16,7 @@
    - `PUBLIC_ORIGIN`: Preview 출처(QR 주소 기준)
    - `FRAME_ANCESTORS`: `'self' https://aistudio.google.com` (임베디드 미리보기용)
    - `TRUST_PROXY=1` (Cloud Run 뒤에서 참가자별 IP로 요청 제한)
-4. `/healthz`가 `contentLabel: "합성 테스트 데이터 · 실제 교육 콘텐츠 아님"`을 반환하는지 확인. ZIP에는 실제 콘텐츠가 없다. 실제 콘텐츠는 공개 권한·승인 확인 후 별도로 `CONTENT_DIR`에 둔다.
+4. `/api/health`가(Cloud Run 앞단이 `/healthz`를 가로채 404를 돌려주므로 브라우저에서는 `/api/health`) `contentLabel: "합성 테스트 데이터 · 실제 교육 콘텐츠 아님"`을 반환하는지 확인. ZIP에는 실제 콘텐츠가 없다. 실제 콘텐츠는 공개 권한·승인 확인 후 별도로 `CONTENT_DIR`에 둔다.
 5. Preview를 새 탭에서 열어 강사 로그인 → 세션 생성 → 프로젝터 열기 → 휴대폰 2대로 QR 입장 → 3모드 각 1라운드.
 6. AI Studio 쪽에서 생긴 변경은 diff로 검토 후 개발 브랜치에 반영한다. 고정 기본 키, 인증 우회, iframe 허용 확대는 반영하지 않는다.
 

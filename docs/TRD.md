@@ -88,7 +88,7 @@ publicQuestion(q) // -> { questionId, index, mode, prompt, promptMeta, options }
 
 | 메서드 경로 | 권한 | 요청 | 응답 |
 |---|---|---|---|
-| GET `/healthz` | 없음 | | `{ok, version, contentVersion, contentLabel, storage}` |
+| GET `/healthz`, `/api/health` | 없음 | | `{ok, version, contentVersion, contentLabel, storage}`. Cloud Run 앞단이 `/healthz`를 가로채므로 브라우저는 `/api/health` 사용 |
 | POST `/api/teacher/login` | 없음 | `{key}` | `{teacherToken, expiresAt}` (TEACHER_KEY 일치, 시도 제한) |
 | POST `/api/sessions` | teacher | `{settings?}` | `TeacherSession` |
 | GET `/api/sessions/:sid` | teacher | `?since=&wait=1` | `TeacherSession` |

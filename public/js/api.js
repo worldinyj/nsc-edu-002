@@ -207,7 +207,7 @@ export function newIdempotencyKey() {
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
 }
 
-/** GET /healthz (no auth). Resolves null on failure. */
+/** GET /api/health (no auth). /healthz is intercepted by Cloud Run's frontend, so browsers use /api/health. Resolves null on failure. */
 export async function health() {
-  try { return await api.get('/healthz', { timeout: 6000 }); } catch { return null; }
+  try { return await api.get('/api/health', { timeout: 6000 }); } catch { return null; }
 }

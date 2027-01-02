@@ -7,7 +7,7 @@ import { startApp, ROOT, SYNTHETIC_DIR, createManualClock } from './helpers.js';
 test('보안 헤더: CSP(frame-ancestors 설정값), nosniff, no-referrer; X-Frame-Options 없음', async () => {
   const h = await startApp({ frameAncestors: "'self' https://aistudio.google.com" });
   try {
-    for (const p of ['/healthz', '/', '/api/nope', '/play.html']) {
+    for (const p of ['/healthz', '/api/health', '/', '/api/nope', '/play.html']) {
       const r = await h.api('GET', p, { raw: true });
       const csp = r.headers.get('content-security-policy');
       assert.ok(csp, p);
@@ -236,4 +236,15 @@ test('파일 저장소 모드 앱: 재시작 후 세션·토큰(고정 TOKEN_SEC
     await h.close();
     fs.rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test('/api/health는 /healthz와 같은 내용(브라우저용, Cloud Run이 /healthz를 가로챔)', async () => {
+  const d = await startApp();
+  try {
+    const a = await d.api('GET', '/healthz');
+    const b = await d.api('GET', '/api/health');
+    assert.equal(b.status, 200);
+    assert.deepEqual(b.json, a.json);
+    assert.ok(b.json.contentLabel.length > 0);
+  } finally { await d.close(); }
 });

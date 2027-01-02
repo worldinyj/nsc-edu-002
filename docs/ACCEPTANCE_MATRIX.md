@@ -5,7 +5,7 @@
 ## 1. 자동화 검증 (로컬, Node 22.24, 실제 로컬 HTTP)
 | 범주 | 명령 | 결과 |
 |---|---|---|
-| 전체 회귀 | `npm test` | 133 통과 / 0 실패 / 0 건너뜀 (로컬, 비공개 콘텐츠 포함, 콘텐츠 검토 API 4건·UI 검사 포함). 깨끗한 clone + `npm ci`: 125 통과 / 0 실패 / 1 건너뜀(비공개 콘텐츠 시험 묶음), `npm audit` 취약점 0 |
+| 전체 회귀 | `npm test` | 135 통과 / 0 실패 / 0 건너뜀 (로컬, 비공개 콘텐츠 포함, 콘텐츠 검토 API 4건·UI 검사 포함). 깨끗한 clone + `npm ci`: 125 통과 / 0 실패 / 1 건너뜀(비공개 콘텐츠 시험 묶음), `npm audit` 취약점 0 |
 | 콘텐츠 스키마·원문·정답·중복·보기·결정성 | `node --test "tests/content/*.test.js"` | 51 통과 |
 | 비공개 실제 콘텐츠 구조(10/40, 21문항) | `tests/content/private-content.test.js`, `npm run validate:content -- content/private` | 통과 (로컬 전용) |
 | 서버 상태기계·채점(동점·0점·스킵·소집단·동의) | `node --test "tests/server/*.test.js"` | 23 통과 |
@@ -14,6 +14,14 @@
 | 부하 100명 × 60초 | `node scripts/load-test.js --players 100 --duration 60` | 통과: 입장 100/100, 답변 4,394건 전송·4,000 승인·394 중복 응답, 유실 0·초과 0, HTTP 실패 0, 답변 P95 1.6 ms, 입장 P95 23.9 ms, 결과 P95 130 ms |
 | 강제 종료 복구 | `node scripts/recovery-test.js` | 통과: kill -9 후 158 ms 재기동, 토큰·진행·점수 복구, 원래 endAt에 마감 |
 | 30분 장애/복구 반복 | `node scripts/recovery-test.js --players 50 --minutes 30` | 통과: 62회 사이클(라운드 중 kill -9 → 재기동) 모두 통과, 승인 답변 유실 0, 최대 재기동 565 ms(세션이 쌓일수록 증가, 158→565 ms) |
+
+## 1-1. AI Studio 비공개 Preview 실제 브라우저 확인 (2027-01-02, Windows Chrome, 임베디드 미리보기)
+| 항목 | 결과 |
+|---|---|
+| 새 비공개 앱에 ZIP 반입·기동(`npm run dev`, Node, 포트 3000) | 통과: 첫 화면 렌더, 정적 파일·API 응답 |
+| 발견 1: Cloud Run 앞단이 `/healthz`를 가로채 구글 404 반환 → 시연 라벨이 안 보임 | 수정: 브라우저는 `/api/health` 사용(시험 추가) |
+| 발견 2: 남색 화면의 흰 카드 안 보조 글자가 밝은 회색(대비 부족) | 수정: 카드 안에서는 `--ink-muted`(시험 추가) |
+| 강사 로그인 이후 흐름 | 미실행: `TEACHER_KEY`는 사용자가 직접 입력해야 함 |
 
 ## 2. 미실행·환경 차단
 | 항목 | 사유 |
