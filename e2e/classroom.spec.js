@@ -138,7 +138,7 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
       players.map((p, i) => (i === PLAYERS - 1 ? playUntilDone(p.page, { stopAfter: 0 }) : playUntilDone(p.page, { skipEvery: i === 0 ? 4 : 0 }))),
     );
     // 자동 마감(LOCKED) 확인
-    for (const p of players) await expect(screen(p.page, 'locked').or(screen(p.page, 'finished'))).toBeVisible({ timeout: 20_000 });
+    for (const p of players) await expect(p.page.locator('[data-screen="locked"]:not([hidden]), [data-screen="finished"]:not([hidden])').first()).toBeVisible({ timeout: 20_000 });
     await expect(screen(players[0].page, 'locked')).toBeVisible({ timeout: 20_000 });
     await expect(teacher.locator('#results-flag')).toContainText('미리보기');
     await expect(screen(projector, 'locked')).toBeVisible();
