@@ -13,7 +13,8 @@
     "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\"",
     "validate:content": "node scripts/validate-content.js",
     "load": "node scripts/load-test.js",
-    "recovery": "node scripts/recovery-test.js"
+    "recovery": "node scripts/recovery-test.js",
+    "rehearsal": "node scripts/classroom-rehearsal.js"
   },
   "dependencies": {
     "qrcode": "1.5.4"

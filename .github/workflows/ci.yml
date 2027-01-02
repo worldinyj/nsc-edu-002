@@ -20,3 +20,4 @@ jobs:
       - run: npm run validate:content -- content/synthetic
       - run: node scripts/load-test.js --players 100 --duration 15 --out load-ci.json
       - run: node scripts/recovery-test.js
+      - run: node scripts/classroom-rehearsal.js --out rehearsal-ci.json
