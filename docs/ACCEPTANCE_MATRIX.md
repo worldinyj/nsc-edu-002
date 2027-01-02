@@ -5,14 +5,15 @@
 ## 1. 자동화 검증 (로컬, Node 22.24, 실제 로컬 HTTP)
 | 범주 | 명령 | 결과 |
 |---|---|---|
-| 전체 회귀 | `npm test` | 142 통과 / 0 실패 / 0 건너뜀 (로컬, 비공개 콘텐츠 포함, 콘텐츠 검토 API 4건·UI 검사 포함). 깨끗한 clone + `npm ci`: 125 통과 / 0 실패 / 1 건너뜀(비공개 콘텐츠 시험 묶음), `npm audit` 취약점 0 |
+| 전체 회귀 | `npm test` | 148 통과 / 0 실패 / 0 건너뜀 (로컬, 비공개 콘텐츠 포함, 콘텐츠 검토 API 4건·UI 검사 포함). 깨끗한 clone + `npm ci`: 125 통과 / 0 실패 / 1 건너뜀(비공개 콘텐츠 시험 묶음), `npm audit` 취약점 0 |
 | 콘텐츠 스키마·원문·정답·중복·보기·결정성 | `node --test "tests/content/*.test.js"` | 51 통과 |
 | 비공개 실제 콘텐츠 구조(10/40, 21문항) | `tests/content/private-content.test.js`, `npm run validate:content -- content/private` | 통과 (로컬 전용) |
 | 서버 상태기계·채점(동점·0점·스킵·소집단·동의) | `node --test "tests/server/*.test.js"` | 23 통과 |
 | HTTP 통합(권한·정답 차단·중복·지연·재접속·취소·종료·CSV·헤더·콘텐츠 관리자 역할) | `node --test "tests/http/*.test.js"` | 27 통과 |
 | UI 정적 검사(대비·44px·reduced motion·인라인 스크립트 없음·정답 문자열 없음) | `node --test tests/ui/` | 33 통과 |
-| 실제 브라우저 수업 E2E(Playwright·Chromium, GitHub Actions) | `npm run test:e2e` (CI `e2e` 작업) | 통과(약 1분): 강사(데스크톱)·프로젝터(1920×1080)·교육생 6명(iPhone 13/SE/12, Pixel 7/5, Galaxy S9+ 크기, 각자 별도 컨텍스트). QR 주소 입장(코드 자동 입력·한 번에 입장) → 3모드 연속(각 15초) → 자동 마감 → 결과 공개 → 강사·프로젝터·교육생 결과 화면 → 익명 CSV 내려받기. 콘솔 오류 0. 프로젝터에 비동의자 별명 없음 |
+| 실제 브라우저 수업 E2E(Playwright, GitHub Actions, Chromium·WebKit(Safari 엔진)·Firefox 3종 병렬) | `npm run test:e2e` (CI `e2e` 작업 3개) | 세 브라우저 모두 통과(각 약 1~2분): 강사(데스크톱)·프로젝터(1920×1080)·교육생 6명(iPhone 13/SE/12, Pixel 7/5, Galaxy S9+ 크기, 각자 별도 컨텍스트). QR 주소 입장(코드 자동 입력·한 번에 입장) → 3모드 연속(각 15초) → 자동 마감 → 결과 공개 → 강사·프로젝터·교육생 결과 화면 → 익명 CSV 내려받기. 콘솔 오류 0. 프로젝터에 비동의자 별명 없음 |
 | 접근성·배치 자동 점검(E2E 안, 17개 화면) | axe-core WCAG 2.1 AA, 가로 넘침, 휴대폰 44px 터치 영역 | 통과: serious·critical 0, 넘침 0, 44px 미만 0. 처음 실행에서 찾은 대비 문제 2건(흰 카드 안 펼침 제목, 홈 링크 카드 제목)과 강사 화면 표시 1건(결과 뒤 다음 라운드 게임이 안 보임) 수정 |
+| 상용 품질 서버 동작 | `tests/http/security.test.js`, `tests/server/config.test.js` | 통과: 정적 파일 ETag 재검증(304)·brotli/gzip(CSS 전송 크기 절반 이하)·사람용 404 안내 화면·HTTPS 요청에만 HSTS·예기치 못한 오류 기록 후 안전 종료. file 저장소는 서명 키를 데이터 파일 옆(0600)에 스스로 보관해 재시작해도 참가자 연결 유지 |
 | 콘텐츠 승인판 CLI | `node --test tests/content/approve.test.js` | 4 통과: 전 항목 승인일 때만 생성, 수정 필요·보류·미선택·다른 판·원본에 없는 항목 거부, 합성 거부, git 추적 위치 거부, 결과물 production 로드 |
 | 수업 리허설(실제 시계·실제 HTTP, 강사 1 + 교육생 8, 3모드 연속 + 소집단 세션) | `npm run rehearsal` | 70 통과 / 0 실패: QR 주소 이동·코드 대소문자 무관 참가·대기실 연습·3초 카운트다운·진행 중 정답 비노출·자동 마감·마감 후 답 거절·공개 전 개인 결과 차단·접수=결과(유실 0)·공동 1위 동의자만·프로젝터=강사 결과·해설·CSV 익명·종료 후 토큰 무효·소집단 숨김. 3모드 모두 같은 흐름 통과 |
 | 부하 100명 × 60초 | `node scripts/load-test.js --players 100 --duration 60` | 통과: 입장 100/100, 답변 4,394건 전송·4,000 승인·394 중복 응답, 유실 0·초과 0, HTTP 실패 0, 답변 P95 1.6 ms, 입장 P95 23.9 ms, 결과 P95 130 ms |
@@ -35,7 +36,7 @@
 ## 2. 미실행·환경 차단
 | 항목 | 사유 |
 |---|---|
-| 실제 브라우저 E2E (Chromium/Playwright) | 이 작업 환경에서는 브라우저 다운로드가 막혀 GitHub Actions에서 실행(위 §1 통과). Safari·Firefox 엔진은 미실행 |
+| 실제 브라우저 E2E | 이 작업 환경에서는 브라우저 다운로드가 막혀 GitHub Actions에서 실행(위 §1, 3개 엔진 통과). 실제 iPhone Safari·Android Chrome 기기는 미실행 |
 | Firestore Emulator 규칙/권한/트랜잭션 | Firestore 어댑터 미구현(Phase 1) |
 | 2대 이상 실기기 QR, iOS Safari, Android Chrome, 스크린리더, 프로젝터 | 실기기 필요 |
 | QR→대기실 15초 실측 | 실기기 필요 |
