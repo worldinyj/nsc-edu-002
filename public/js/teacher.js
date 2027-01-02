@@ -233,9 +233,11 @@ function renderRound(s) {
   const stateLabel = r ? ROUND_STATE_LABELS[r.state] || r.state : '라운드 없음';
   $('#round-state').textContent = stateLabel;
   const next = s.nextRoundSettings || s.settings || {};
+  const nextLabel = `다음 라운드: ${modeTitle(next.mode)} · ${next.durationSec || 60}초`;
+  // 결과 공개·취소 뒤에는 "다음 라운드 시작" 버튼이 무엇을 시작하는지 바로 보이게 함께 표시
   $('#round-mode').textContent = r
-    ? `${modeTitle(r.mode)} · ${r.durationSec}초 · ${r.total}문항${r.cancelled && r.cancelled.reason ? ` · 취소 사유: ${r.cancelled.reason}` : ''}`
-    : `다음 라운드: ${modeTitle(next.mode)} · ${next.durationSec || 60}초`;
+    ? `${modeTitle(r.mode)} · ${r.durationSec}초 · ${r.total}문항${r.cancelled && r.cancelled.reason ? ` · 취소 사유: ${r.cancelled.reason}` : ''}${['RESULTS', 'CANCELLED'].includes(r.state) ? ` → ${nextLabel}` : ''}`
+    : nextLabel;
   $('#timer-row').hidden = !(r && (r.state === 'COUNTDOWN' || r.state === 'PLAYING'));
 
   const live = s.live || {};
