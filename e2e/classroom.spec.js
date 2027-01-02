@@ -3,6 +3,7 @@
 // 15초씩 진행 → 서버 시각 자동 마감 → 결과 공개 → 강사·프로젝터·교육생 결과 화면 확인.
 // 화면 캡처는 e2e-results/screens/에 남긴다. 합성 콘텐츠만 쓴다.
 import { test, expect, devices } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import fs from 'node:fs';
 
 const SHOTS = 'e2e-results/screens';
@@ -24,6 +25,32 @@ function watch(page, name, problems) {
 
 async function shot(page, file) {
   await page.screenshot({ path: `${SHOTS}/${file}.png`, fullPage: true });
+}
+
+/** 접근성(axe, WCAG 2.1 AA serious·critical)·가로 넘침·터치 영역(휴대폰 44px) 점검. 문제는 problems에 모은다. */
+const audits = [];
+async function audit(page, name, problems, { phone = false } = {}) {
+  await page.waitForTimeout(300); // 입장 애니메이션
+  const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  const bad = axe.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
+  for (const v of bad) problems.push(`${name} a11y ${v.id} (${v.impact}): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
+  const layout = await page.evaluate((isPhone) => {
+    const out = { overflowX: document.documentElement.scrollWidth - window.innerWidth, small: [] };
+    if (isPhone) {
+      for (const el of document.querySelectorAll('button, a.btn, input[type=checkbox], input[type=radio], summary, input.input')) {
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height || el.closest('[hidden]')) continue;
+        const target = el.matches('input[type=checkbox], input[type=radio]') ? (el.closest('label') || el).getBoundingClientRect() : r;
+        if (target.height < 44 - 0.5) out.small.push(`${el.tagName.toLowerCase()}#${el.id || ''}.${[...el.classList].join('.')} "${(el.textContent || el.value || '').trim().slice(0, 20)}" ${Math.round(target.height)}px`);
+      }
+    }
+    out.text = (document.querySelector('main')?.innerText || '').replace(/\s+/g, ' ').slice(0, 500);
+    return out;
+  }, phone);
+  if (layout.overflowX > 1) problems.push(`${name} 가로 넘침 ${layout.overflowX}px`);
+  for (const sm of layout.small) problems.push(`${name} 작은 터치 영역: ${sm}`);
+  audits.push({ name, a11yAll: axe.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`), overflowX: layout.overflowX, small: layout.small.length });
+  console.log(`[화면] ${name}: ${layout.text}`);
 }
 
 const screen = (page, name) => page.locator(`[data-screen="${name}"]`);
@@ -74,6 +101,7 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
   await teacher.check(`#setup-mode-${MODES[0].key}`);
   await teacher.fill('#setup-dur', '15');
   await shot(teacher, '01-teacher-setup');
+  await audit(teacher, 'teacher-setup', problems);
   await teacher.click('#create-btn');
   await expect(teacher.locator('#join-code')).toHaveText(/^[A-Z2-9]{3} [A-Z2-9]{3}$/); // 읽어 주기 쉽게 3+3 띄어 표시
   const code = (await teacher.locator('#join-code').textContent()).replace(/\s/g, '');
@@ -89,6 +117,7 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
   await expect(screen(projector, 'lobby')).toBeVisible();
   await expect(projector.locator('#pj-code')).toHaveText(`${code.slice(0, 3)} ${code.slice(3)}`);
   await expect(projector.locator('#pj-qr svg, #pj-qr img')).toBeVisible();
+  await audit(teacher, 'teacher-console-lobby', problems);
 
   // ---- 교육생: QR 주소로 입장 ----
   const players = [];
@@ -107,10 +136,23 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
     const alias = (await page.locator('#lobby-alias').textContent()).replace(/^내 별명 · /, '').trim();
     players.push({ page, ctx, alias, consent: i % 3 !== 2, joinMs: Date.now() - t0 });
     if (i === 0) await shot(page, '02-player-lobby');
+    if (i < 2) await audit(page, `player${i}-lobby`, problems, { phone: true });
   }
   await expect(teacher.locator('#player-count')).toContainText(String(PLAYERS));
   await expect(projector.locator('#pj-count')).toContainText(String(PLAYERS));
   await shot(projector, '03-projector-lobby');
+  await audit(projector, 'projector-lobby', problems);
+  // 입장 화면(코드 직접 입력) 자체도 점검
+  {
+    const ctx = await browser.newContext({ ...devices['iPhone SE'], locale: 'ko-KR' });
+    const page = await ctx.newPage();
+    await page.goto('/play.html');
+    await expect(screen(page, 'join')).toBeVisible();
+    await audit(page, 'player-join-manual', problems, { phone: true });
+    await page.goto('/');
+    await audit(page, 'home', problems, { phone: true });
+    await ctx.close();
+  }
 
   const summary = [];
   for (const [mi, mode] of MODES.entries()) {
@@ -127,6 +169,7 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
     await expect(players[0].page.locator('.q-badge')).toBeVisible();
     if (mode.key === 'role_decoder') await expect(players[0].page.locator('.q-badge')).not.toHaveText(mode.title); // 직급 표시
     await shot(players[0].page, `1${mi}-player-play-${mode.key}`);
+    if (mi === 0) await audit(players[3].page, 'player3-play(iPhone SE)', problems, { phone: true });
     await expect(screen(projector, 'play')).toBeVisible();
     await shot(projector, `1${mi}-projector-play-${mode.key}`);
 
@@ -152,6 +195,10 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
     await shot(teacher, `3${mi}-teacher-results-${mode.key}`);
     await shot(projector, `3${mi}-projector-results-${mode.key}`);
     await shot(players[0].page, `3${mi}-player-results-${mode.key}`);
+    await audit(players[0].page, `player0-results-${mode.key}`, problems, { phone: true });
+    await audit(players[PLAYERS - 1].page, `player-noanswer-results-${mode.key}`, problems, { phone: true });
+    await audit(projector, `projector-results-${mode.key}`, problems);
+    await audit(teacher, `teacher-results-${mode.key}`, problems);
 
     // 프로젝터에 비동의자 별명이 나오지 않는다
     const pjText = await projector.locator('main').innerText();
@@ -169,6 +216,6 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
   for (const m of MODES) expect(csv).toContain(`,${m.key},`);
   for (const p of players) expect(csv).not.toContain(p.alias);
 
-  fs.writeFileSync('e2e-results/summary.json', JSON.stringify({ code, players: players.map((p) => ({ joinMs: p.joinMs, consent: p.consent })), rounds: summary, problems }, null, 2));
+  fs.writeFileSync('e2e-results/summary.json', JSON.stringify({ code, players: players.map((p) => ({ joinMs: p.joinMs, consent: p.consent })), rounds: summary, audits, problems }, null, 2));
   expect(problems, problems.join('\n')).toEqual([]);
 });
