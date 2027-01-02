@@ -24,7 +24,8 @@ function watch(page, name, problems) {
 }
 
 async function shot(page, file) {
-  await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-${file}.png`, fullPage: true });
+  // caret: 'initial' — 기본값(hide)은 Playwright가 스타일을 주입해 WebKit에서 CSP 위반 경고가 난다(앱 문제 아님)
+  await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-${file}.png`, fullPage: true, caret: 'initial' });
 }
 
 /** 접근성(axe, WCAG 2.1 AA serious·critical)·가로 넘침·터치 영역(휴대폰 44px) 점검. 문제는 problems에 모은다. */
