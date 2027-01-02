@@ -16,22 +16,27 @@ const MODES = [
 const PLAYERS = 6;
 const PHONES = [devices['iPhone 13'], devices['Pixel 7'], devices['Galaxy S9+'], devices['iPhone SE'], devices['Pixel 5'], devices['iPhone 12']];
 
+let phase = 'app'; // 시험 도구(캡처·axe)가 도는 중인지 구분
 function watch(page, name, problems) {
   page.on('pageerror', (e) => problems.push(`${name} pageerror: ${e.message}`));
   page.on('console', (m) => {
-    if (m.type() === 'error' && !/Failed to load resource.*(401|409)/.test(m.text())) problems.push(`${name} console: ${m.text()}`);
+    if (m.type() === 'error' && !/Failed to load resource.*(401|409)/.test(m.text())) problems.push(`${name} console[${phase}]: ${m.text()}`);
   });
 }
 
 async function shot(page, file) {
+  phase = 'screenshot';
   // caret: 'initial' — 기본값(hide)은 Playwright가 스타일을 주입해 WebKit에서 CSP 위반 경고가 난다(앱 문제 아님)
   await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-${file}.png`, fullPage: true, caret: 'initial' });
+  await page.waitForTimeout(100);
+  phase = 'app';
 }
 
 /** 접근성(axe, WCAG 2.1 AA serious·critical)·가로 넘침·터치 영역(휴대폰 44px) 점검. 문제는 problems에 모은다. */
 const audits = [];
 async function audit(page, name, problems, { phone = false } = {}) {
   await page.waitForTimeout(300); // 입장 애니메이션
+  phase = 'axe';
   const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   const bad = axe.violations.filter((v) => ['serious', 'critical'].includes(v.impact));
   for (const v of bad) problems.push(`${name} a11y ${v.id} (${v.impact}): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ')}`);
@@ -48,6 +53,8 @@ async function audit(page, name, problems, { phone = false } = {}) {
     out.text = (document.querySelector('main')?.innerText || '').replace(/\s+/g, ' ').slice(0, 500);
     return out;
   }, phone);
+  await page.waitForTimeout(100);
+  phase = 'app';
   if (layout.overflowX > 1) problems.push(`${name} 가로 넘침 ${layout.overflowX}px`);
   for (const sm of layout.small) problems.push(`${name} 작은 터치 영역: ${sm}`);
   audits.push({ name, a11yAll: axe.violations.map((v) => `${v.id}:${v.impact}:${v.nodes.length}`), overflowX: layout.overflowX, small: layout.small.length });
