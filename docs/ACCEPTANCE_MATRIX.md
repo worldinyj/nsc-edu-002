@@ -5,7 +5,7 @@
 ## 1. 자동화 검증 (로컬, Node 22.24, 실제 로컬 HTTP)
 | 범주 | 명령 | 결과 |
 |---|---|---|
-| 전체 회귀 | `npm test` | 133 통과 / 0 실패 / 0 건너뜀 (로컬, 비공개 콘텐츠 포함, 콘텐츠 검토 API 4건·UI 검사 포함). 이전 커밋 기준 깨끗한 clone + `npm ci`: 117 통과 / 0 실패 / 1 건너뜀(비공개 콘텐츠 시험 묶음), `npm audit` 취약점 0 |
+| 전체 회귀 | `npm test` | 133 통과 / 0 실패 / 0 건너뜀 (로컬, 비공개 콘텐츠 포함, 콘텐츠 검토 API 4건·UI 검사 포함). 깨끗한 clone + `npm ci`: 125 통과 / 0 실패 / 1 건너뜀(비공개 콘텐츠 시험 묶음), `npm audit` 취약점 0 |
 | 콘텐츠 스키마·원문·정답·중복·보기·결정성 | `node --test "tests/content/*.test.js"` | 51 통과 |
 | 비공개 실제 콘텐츠 구조(10/40, 21문항) | `tests/content/private-content.test.js`, `npm run validate:content -- content/private` | 통과 (로컬 전용) |
 | 서버 상태기계·채점(동점·0점·스킵·소집단·동의) | `node --test "tests/server/*.test.js"` | 23 통과 |
