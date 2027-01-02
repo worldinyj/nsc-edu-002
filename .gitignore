@@ -1,0 +1,10 @@
+node_modules/
+content/private/*
+!content/private/README.md
+data/
+.env
+.env.*
+!.env.example
+*.log
+dist/
+handoff/

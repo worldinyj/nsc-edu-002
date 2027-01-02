@@ -1,0 +1,16 @@
+{
+  "name": "nsc-edu-002-safety-blitz-60",
+  "version": "0.2.0-dev",
+  "private": true,
+  "description": "SAFETY BLITZ 60 - 60초 원자력안전문화 워밍업 게임 (개발 브랜치)",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test --test-concurrency=1 tests/",
+    "validate:content": "node scripts/validate-content.js",
+    "load": "node scripts/load-test.js"
+  },
+  "dependencies": {}
+}
