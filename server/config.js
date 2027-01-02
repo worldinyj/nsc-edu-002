@@ -94,6 +94,7 @@ export function loadConfig(env = process.env) {
     frameAncestors: env.FRAME_ANCESTORS || "'self'",
     minGroupSize: intEnv(env, 'MIN_GROUP_SIZE', 5, 1, 1000),
     trustProxy: env.TRUST_PROXY === '1' || env.TRUST_PROXY === 'true',
+    logFormat: env.LOG_FORMAT === 'json' || (env.LOG_FORMAT !== 'text' && releaseProfile === 'production') ? 'json' : 'text',
     rateLimits: {
       joinPerMin: intEnv(env, 'RATE_LIMIT_JOIN_PER_MIN', 200, 1, 1_000_000),
       loginPerMin: intEnv(env, 'RATE_LIMIT_LOGIN_PER_MIN', 10, 1, 1_000_000),

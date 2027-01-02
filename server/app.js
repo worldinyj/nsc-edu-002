@@ -1,6 +1,7 @@
 // SAFETY BLITZ 60 HTTP 앱 (TRD §5, §6). createApp(config) → { server, close, store, manager, bundle, config }
 // server는 listen 전 상태로 반환한다(테스트는 port 0으로 listen).
 import http from 'node:http';
+import { randomBytes } from 'node:crypto';
 import { loadContent } from './content/loader.js';
 import * as deckModule from './engine/deck.js';
 import { createSessionManager, EngineError, JOIN_CODE_RE } from './engine/session.js';
@@ -335,18 +336,25 @@ export function createApp(config) {
       }
       if (err instanceof HttpError) return sendError(res, err.status, err.code, err.message, err.headers || {});
       if (err instanceof EngineError) return sendError(res, err.status, err.code, err.message);
-      logger.error(`[http] ${req.method} ${pathname} 처리 오류: ${err && err.stack ? err.stack : err}`);
-      return sendError(res, 500, 'INTERNAL', '서버 오류가 발생했습니다.');
+      logger.error(`[http] rid=${req.requestId} ${req.method} ${pathname} 처리 오류: ${err && err.stack ? err.stack : err}`);
+      return sendJson(res, 500, { error: { code: 'INTERNAL', message: `서버 오류가 발생했습니다. 문의할 때 이 번호를 알려 주세요: ${req.requestId}`, requestId: req.requestId } });
     }
   }
 
   const server = http.createServer((req, res) => {
     const started = Date.now();
+    // 요청 ID: 앞단(프록시)이 준 안전한 값이 있으면 이어 쓰고, 없으면 새로 만든다. 오류 응답·기록에 함께 남겨 문의 시 추적한다.
+    const incoming = String(req.headers['x-request-id'] || '');
+    const rid = /^[A-Za-z0-9._-]{8,64}$/.test(incoming) ? incoming : randomBytes(9).toString('base64url');
+    req.requestId = rid;
+    res.setHeader('X-Request-Id', rid);
     handle(req, res).finally(() => {
       if (config.logRequests) {
-        // 토큰·별명이 섞이지 않도록 경로만 기록 (쿼리 제외)
-        const p = (req.url || '').split('?')[0].replace(/\/j\/[^/]+/, '/j/:code');
-        logger.info(`${req.method} ${p} ${res.statusCode} ${Date.now() - started}ms`);
+        // 토큰·별명·참가 코드가 섞이지 않도록 경로만 기록(쿼리 제외, 세션 ID는 앞 4자만)
+        const p = (req.url || '').split('?')[0].replace(/\/j\/[^/]+/, '/j/:code').replace(/\/(s_[A-Za-z0-9_-]{4})[A-Za-z0-9_-]+/g, '/$1…');
+        const ms = Date.now() - started;
+        if (config.logFormat === 'json') logger.info(JSON.stringify({ t: new Date().toISOString(), rid, method: req.method, path: p, status: res.statusCode, ms }));
+        else logger.info(`${req.method} ${p} ${res.statusCode} ${ms}ms rid=${rid}`);
       }
     });
   });
