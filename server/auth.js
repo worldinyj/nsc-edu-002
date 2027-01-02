@@ -3,7 +3,7 @@
 // epoch는 토큰에 싣지 않고 검증 시 세션에서 읽는다 → 세션 종료(epoch 증가) 시 기존 토큰 전부 무효.
 import { createHmac, createHash, timingSafeEqual } from 'node:crypto';
 
-export const ROLES = Object.freeze(['teacher', 'projector', 'player']);
+export const ROLES = Object.freeze(['teacher', 'projector', 'player', 'admin']);
 const PART_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
 function sign(secret, payload) {
@@ -24,16 +24,19 @@ export function constantTimeEqual(a, b) {
   return timingSafeEqual(da, db);
 }
 
-export function createTokenService({ secret, clock, ttlMs, teacherKey }) {
+export function createTokenService({ secret, clock, ttlMs, teacherKey, adminKey }) {
   // 강사 토큰의 epoch: TEACHER_KEY가 바뀌면 기존 강사 토큰 무효.
   const teacherEpoch = teacherKey ? createHash('sha256').update('tk:' + teacherKey).digest('base64url').slice(0, 16) : 'none';
+  // 콘텐츠 관리자 토큰의 epoch: CONTENT_ADMIN_KEY가 바뀌면 기존 관리자 토큰 무효.
+  const adminEpoch = adminKey ? createHash('sha256').update('ak:' + adminKey).digest('base64url').slice(0, 16) : 'none';
+  const fixedEpoch = (role) => (role === 'teacher' ? teacherEpoch : role === 'admin' ? adminEpoch : null);
 
   /** exp를 주면 그 시각(세션 만료 등)으로 고정 → 같은 입력이면 같은 토큰. */
   function issue({ role, sessionId, subjectId, epoch, exp: fixedExp }) {
     if (!ROLES.includes(role)) throw new Error('bad role');
     if (!PART_RE.test(sessionId) || !PART_RE.test(subjectId)) throw new Error('bad token part');
     const exp = Math.floor(fixedExp ?? clock.now() + ttlMs);
-    const ep = role === 'teacher' ? teacherEpoch : String(epoch ?? 0);
+    const ep = fixedEpoch(role) ?? String(epoch ?? 0);
     const sig = sign(secret, `${role}.${sessionId}.${subjectId}.${exp}.${ep}`);
     return { token: `${role}.${sessionId}.${subjectId}.${exp}.${sig}`, expiresAt: exp };
   }
@@ -49,7 +52,7 @@ export function createTokenService({ secret, clock, ttlMs, teacherKey }) {
     const exp = Number(expStr);
     if (exp <= clock.now()) return null;
     let ep;
-    if (role === 'teacher') ep = teacherEpoch;
+    if (fixedEpoch(role)) ep = fixedEpoch(role);
     else {
       const e = epochOf(sessionId);
       if (e === null || e === undefined) return null;

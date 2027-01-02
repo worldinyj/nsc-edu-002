@@ -223,7 +223,8 @@ test('public files contain no answer keys, explanation data or private content p
     assert.doesNotMatch(src, /content\/private/, `${rel(f)} mentions content/private`);
     assert.doesNotMatch(src, /["']explanation["']\s*:\s*["'][^"']/, `${rel(f)} embeds explanation text`);
     assert.ok(!src.includes('answerOptionId'), `${rel(f)} contains answerOptionId`);
-    assert.doesNotMatch(src, /answerPrincipleId|optionPrincipleIds|sourceRef/, `${rel(f)} contains server-only content fields`);
+    // admin.js(콘텐츠 관리자 전용, 인증된 /api/admin/content를 읽음)는 필드 이름만 참조할 수 있다. 데이터 자체는 어떤 파일에도 없어야 한다.
+    if (rel(f) !== 'public/js/admin.js') assert.doesNotMatch(src, /answerPrincipleId|optionPrincipleIds|sourceRef/, `${rel(f)} contains server-only content fields`);
   }
   const jsons = files.filter((f) => extname(f) === '.json');
   for (const f of jsons) assert.doesNotMatch(read(f), /answer|explanation/i, `${rel(f)} static JSON with answers`);
@@ -238,6 +239,13 @@ test('play.js never shows correctness during play and resends the same idempoten
   const send = play.slice(play.indexOf('async function sendPending'), play.indexOf('function clearPending'));
   assert.doesNotMatch(send, /newIdempotencyKey/, 'retries must reuse the original key');
   assert.match(send, /idempotencyKey: p\.idempotencyKey/);
+});
+
+test('admin page reads content only from the authenticated admin API and keeps no key', () => {
+  const admin = read(join(PUB, 'js', 'admin.js'));
+  assert.match(admin, /\/api\/admin\/content/);
+  assert.match(admin, /input\.value = ''/, 'admin key is cleared after login');
+  assert.doesNotMatch(admin, /localStorage\.setItem\([^)]*token/i, 'admin token is not kept in localStorage');
 });
 
 test('teacher key is not persisted; tokens use session/local storage as specified', () => {

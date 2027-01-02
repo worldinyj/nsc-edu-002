@@ -8,6 +8,7 @@ import { createStore } from './store/index.js';
 import { createTokenService, bearerToken, constantTimeEqual } from './auth.js';
 import { createAppRateLimiter } from './ratelimit.js';
 import { qrSvg } from './qr.js';
+import { buildReviewReport } from './content/review.js';
 import { MIN_TEACHER_KEY_LENGTH, systemClock } from './config.js';
 import {
   HttpError,
@@ -36,12 +37,16 @@ export function createApp(config) {
   const bundle = config.content || loadContent({ dir: config.contentDir || undefined, releaseProfile: config.releaseProfile });
   const deckApi = config.deckApi || deckModule;
   const store = config.store || createStore(config);
-  const tokens = createTokenService({ secret: config.tokenSecret, clock, ttlMs: config.tokenTtlMs ?? 12 * 3600_000, teacherKey: config.teacherKey });
+  const tokens = createTokenService({ secret: config.tokenSecret, clock, ttlMs: config.tokenTtlMs ?? 12 * 3600_000, teacherKey: config.teacherKey, adminKey: config.contentAdminKey });
   const limiter = createAppRateLimiter(clock, config.rateLimits);
   const manager = createSessionManager({ store, bundle, deckApi, clock, config, tokens, logger });
   manager.restore();
   const headers = securityHeaders(config.frameAncestors || "'self'");
   const teacherLoginReady = typeof config.teacherKey === 'string' && config.teacherKey.length >= MIN_TEACHER_KEY_LENGTH;
+  // 콘텐츠 관리자(SB-05): CONTENT_ADMIN_KEY가 있고 강사 키와 다를 때만 켠다.
+  const adminLoginReady =
+    typeof config.contentAdminKey === 'string' && config.contentAdminKey.length >= MIN_TEACHER_KEY_LENGTH && config.contentAdminKey !== config.teacherKey;
+  let reviewCache = null;
 
   // ---------- 인증 ----------
   function auth(req, url, { allowQueryToken = false } = {}) {
@@ -108,6 +113,7 @@ export function createApp(config) {
       storage: store.kind,
       releaseProfile: config.releaseProfile,
       teacherLogin: teacherLoginReady,
+      contentAdmin: adminLoginReady,
     });
   });
 
@@ -122,6 +128,26 @@ export function createApp(config) {
     }
     const { token, expiresAt } = tokens.issue({ role: 'teacher', sessionId: 'all', subjectId: 'teacher' });
     sendJson(ctx.res, 200, { teacherToken: token, expiresAt });
+  });
+
+  route('POST', '/api/admin/login', async (ctx) => {
+    rate('login', ctx.ip);
+    const body = await readJson(ctx.req);
+    if (!adminLoginReady) {
+      throw new HttpError(503, 'CONTENT_ADMIN_DISABLED', `콘텐츠 검토 화면이 꺼져 있습니다. 서버에 강사 키와 다른 CONTENT_ADMIN_KEY(${MIN_TEACHER_KEY_LENGTH}자 이상)를 설정하세요.`);
+    }
+    if (typeof body.key !== 'string' || body.key.length > 512 || !constantTimeEqual(body.key, config.contentAdminKey)) {
+      throw new HttpError(401, 'BAD_ADMIN_KEY', '콘텐츠 관리자 키가 올바르지 않습니다.');
+    }
+    const { token, expiresAt } = tokens.issue({ role: 'admin', sessionId: 'all', subjectId: 'admin' });
+    sendJson(ctx.res, 200, { adminToken: token, expiresAt });
+  });
+
+  route('GET', '/api/admin/content', async (ctx) => {
+    const c = auth(ctx.req, ctx.url);
+    if (c.role !== 'admin') throw new HttpError(403, 'FORBIDDEN', '콘텐츠 관리자 권한이 필요합니다.');
+    if (!reviewCache) reviewCache = buildReviewReport(bundle);
+    sendJson(ctx.res, 200, reviewCache);
   });
 
   route('POST', '/api/sessions', async (ctx) => {

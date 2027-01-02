@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="robots" content="noindex">
+  <title>콘텐츠 검토 · SAFETY BLITZ 60</title>
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="topbar wrap wrap-wide">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>SAFETY BLITZ 60 <small>콘텐츠 검토</small></a>
+    <button id="logout-btn" type="button" class="btn btn-ghost" hidden>로그아웃</button>
+  </header>
+  <main id="main" class="wrap wrap-wide">
+    <section data-screen="login" aria-labelledby="login-h">
+      <div class="card stack wrap">
+        <p class="eyebrow">콘텐츠 관리자</p>
+        <h1 id="login-h">콘텐츠 관리자 키로 로그인</h1>
+        <p class="muted small">이 화면은 문항을 읽고 검토 의견을 파일로 내려받는 곳이에요. 여기서 고른 의견은 서버의 콘텐츠를 바꾸지 않고, 공식 승인도 아니에요.</p>
+        <form id="login-form" class="stack" novalidate>
+          <div class="field">
+            <label for="admin-key">콘텐츠 관리자 키</label>
+            <input id="admin-key" class="input" type="password" autocomplete="off" spellcheck="false" required>
+          </div>
+          <p id="login-error" class="field-error" role="alert" hidden></p>
+          <button id="login-btn" class="btn btn-primary btn-lg btn-block" type="submit">로그인</button>
+        </form>
+      </div>
+    </section>
+    <section data-screen="review" hidden aria-labelledby="review-h">
+      <div class="stack-lg">
+        <div class="card stack">
+          <p class="eyebrow">콘텐츠 판본</p>
+          <h1 id="review-h">문항 검토</h1>
+          <p id="version-line" class="muted"></p>
+          <p id="validation-line" role="status"></p>
+          <ul id="deck-stats" class="row"></ul>
+          <p class="small muted">자동 점검 표시는 참고용이에요. 정답이 문장에 드러나는지, 비슷한 속성과 헷갈리는지 사람이 판단해 주세요. 공식 승인은 콘텐츠 파일의 contentVersion을 approved로 바꾸고 승인자와 날짜를 적어야 반영돼요.</p>
+          <div class="row">
+            <button id="only-hints" type="button" class="btn btn-chip" aria-pressed="false">자동 점검 표시만 보기</button>
+            <button id="export-json" type="button" class="btn btn-secondary">검토 의견 JSON 내려받기</button>
+            <button id="export-csv" type="button" class="btn btn-secondary">검토 의견 CSV 내려받기</button>
+          </div>
+          <p id="progress-line" class="small" role="status"></p>
+        </div>
+        <div id="principles" class="stack-lg"></div>
+        <div class="card stack">
+          <p class="eyebrow">직급 행동 디코더</p>
+          <h2>직급별 문항</h2>
+          <div id="role-questions" class="stack"></div>
+        </div>
+      </div>
+    </section>
+    <p id="loading" class="muted" hidden>불러오는 중…</p>
+  </main>
+  <div id="sr-live" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

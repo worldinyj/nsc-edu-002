@@ -10,6 +10,7 @@
 npm install            # 런타임 의존성: qrcode 1개
 TEACHER_KEY='24자 이상 무작위 값' npm start   # http://localhost:3000
 ```
+- 콘텐츠 검토: `/admin.html` (`CONTENT_ADMIN_KEY` 필요, 검토 의견만 내보내고 콘텐츠는 바꾸지 않음)
 - 강사: `/teacher.html` · 참가: `/j/<코드>` 또는 `/play.html` · 프로젝터: 강사 화면의 "프로젝터 열기" · 혼자 연습: `/practice.html`
 - 실제 콘텐츠를 로컬에서 쓰려면 `content/private/`(git 제외)에 `framework.json`, `role_questions.json`을 두거나 `CONTENT_DIR`을 지정한다.
 

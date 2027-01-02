@@ -111,6 +111,8 @@ publicQuestion(q) // -> { questionId, index, mode, prompt, promptMeta, options }
 | POST `/api/play/practice-answer` | player | `{optionId}` | 연습 문항 즉시 피드백(미채점) |
 | GET `/api/projector/state` | projector | `?since=&wait=1` | `ProjectorState` |
 | GET `/api/practice/deck` | player | `?mode=&...` | 개인 연습 덱(시간 제한 없음). 본인 세션 라운드가 COUNTDOWN/PLAYING이면 403 |
+| POST `/api/admin/login` | 없음 | `{key}` | `{adminToken, expiresAt}` (CONTENT_ADMIN_KEY, 강사 키와 달라야 함) |
+| GET `/api/admin/content` | admin | | 검토 보고서: 원문·정답·해설·자동 점검 힌트·덱 통계(콘텐츠 변경 없음) |
 | POST `/api/practice/check` | player | `{deckId, questionId, optionId}` | `{correct, answerOptionId, explanation}` 동일 조건 |
 
 롱폴: `wait=1&since=<version>`이면 버전이 바뀌거나 25초가 지나면 응답. 버전은 세션 단위 단조 증가 정수 `version`.
@@ -167,6 +169,8 @@ ProjectorState = { sessionId, state, version, serverNow, joinCode, joinUrl, play
 | `DATA_FILE` | `./data/state.json` | file 모드 |
 | `FRAME_ANCESTORS` | `'self'` | AI Studio 미리보기용 `https://aistudio.google.com` 등 |
 | `MIN_GROUP_SIZE` | 5 | 소집단 기준(기관 정책 검토 대상) |
+| `CONTENT_ADMIN_KEY` | (없음) | 콘텐츠 검토 화면(`/admin.html`) 키, 24자 이상·강사 키와 다름. 없으면 기능 꺼짐 |
+| `TRUST_PROXY` | 0 | Cloud Run 등 프록시 뒤에서 X-Forwarded-For로 IP별 제한 |
 
 ## 8. 미구현·후속(Phase 1)
 Firestore/Firebase Auth 어댑터와 Security Rules, Emulator 시험, App Check, 콘텐츠 관리자 승인 화면, 보존기간 자동 삭제 배치. 본 문서의 Store 인터페이스(`server/store/index.js`: `get(sessionId)`, `put(session)`, `findByJoinCode(code)`, `list()`)에 맞춰 추가한다.
@@ -183,4 +187,5 @@ Firestore/Firebase Auth 어댑터와 Security Rules, Emulator 시험, App Check,
 - 연습 응답(`practice/check`, `play/practice-answer`)은 `correctLabel`을 돌려준다(연습은 미채점·시간 제한 없음, 본인 세션 라운드 진행 중에는 거부).
 - file 저장소는 라운드 덱을 서버 스냅샷에 보관하고, 승인된 답변을 응답 전에 저널에 기록(kill -9 내구성, 전원 차단 내구성은 아님).
 - 요청 제한 기본: join 200/분/IP, `TRUST_PROXY=1`이면 X-Forwarded-For 사용.
+- 역할 `admin`(콘텐츠 관리자) 추가: 강사·프로젝터·참가자 API 접근 불가, 관리자 보고서만 읽음. 검토 의견은 브라우저에서 JSON/CSV로 내려받고 서버 콘텐츠는 바꾸지 않는다. 공식 승인은 콘텐츠 파일의 contentVersion(status, approvedBy, approvedAt) 갱신으로만 반영.
 - 직급 디코더 실제 문항에는 QA·DM·WP 정답이 없어 해당 원칙만 고르면 빈 덱 오류(EMPTY_DECK).

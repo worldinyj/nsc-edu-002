@@ -55,6 +55,7 @@ export function loadConfig(env = process.env) {
     throw new ConfigError(['RELEASE_PROFILE은 preview 또는 production이어야 합니다']);
   }
   const teacherKey = env.TEACHER_KEY || null;
+  const contentAdminKey = env.CONTENT_ADMIN_KEY || null;
   const tokenSecretProvided = Boolean(env.TOKEN_SECRET);
   const storageMode = env.STORAGE_MODE || 'memory';
   const problems = [];
@@ -65,6 +66,7 @@ export function loadConfig(env = process.env) {
     }
     if (!tokenSecretProvided || env.TOKEN_SECRET.length < 32) problems.push('production에서는 TOKEN_SECRET(32자 이상)이 필요합니다');
     if (!env.PUBLIC_ORIGIN) problems.push('production에서는 PUBLIC_ORIGIN이 필요합니다');
+    if (contentAdminKey && contentAdminKey === teacherKey) problems.push('CONTENT_ADMIN_KEY는 TEACHER_KEY와 달라야 합니다');
   }
   let publicOrigin = null;
   if (env.PUBLIC_ORIGIN) {
@@ -83,6 +85,7 @@ export function loadConfig(env = process.env) {
     host: env.HOST || '0.0.0.0',
     releaseProfile,
     teacherKey,
+    contentAdminKey,
     tokenSecret: tokenSecretProvided ? env.TOKEN_SECRET : randomBytes(32).toString('base64url'),
     tokenSecretProvided,
     publicOrigin,
