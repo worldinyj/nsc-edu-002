@@ -21,3 +21,23 @@ jobs:
       - run: node scripts/load-test.js --players 100 --duration 15 --out load-ci.json
       - run: node scripts/recovery-test.js
       - run: node scripts/classroom-rehearsal.js --out rehearsal-ci.json
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-screens-and-report
+          path: |
+            e2e-results/
+            e2e-report/
+          retention-days: 14

@@ -14,9 +14,13 @@
     "validate:content": "node scripts/validate-content.js",
     "load": "node scripts/load-test.js",
     "recovery": "node scripts/recovery-test.js",
-    "rehearsal": "node scripts/classroom-rehearsal.js"
+    "rehearsal": "node scripts/classroom-rehearsal.js",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
   }
 }
