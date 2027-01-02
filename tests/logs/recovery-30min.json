@@ -1,0 +1,1183 @@
+{
+  "when": "2027-01-02T08:36:03.359Z",
+  "players": 50,
+  "durationSec": 20,
+  "minutes": 30,
+  "cycles": 62,
+  "serverStarts": 124,
+  "restartMs": {
+    "max": 565,
+    "values": [
+      161,
+      158,
+      158,
+      156,
+      159,
+      159,
+      158,
+      157,
+      157,
+      157,
+      157,
+      169,
+      159,
+      158,
+      157,
+      208,
+      210,
+      208,
+      209,
+      209,
+      209,
+      207,
+      260,
+      209,
+      212,
+      211,
+      210,
+      214,
+      209,
+      261,
+      209,
+      211,
+      211,
+      213,
+      261,
+      259,
+      260,
+      259,
+      260,
+      260,
+      260,
+      258,
+      261,
+      260,
+      261,
+      261,
+      264,
+      260,
+      260,
+      312
+    ]
+  },
+  "passCycles": 62,
+  "details": [
+    {
+      "cycle": 1,
+      "checks": {
+        "acceptedBeforeKill": 592,
+        "inFlightUnknown": 0,
+        "restartMs": 158,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 592,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1503
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 2,
+      "checks": {
+        "acceptedBeforeKill": 596,
+        "inFlightUnknown": 0,
+        "restartMs": 156,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 596,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1523
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 3,
+      "checks": {
+        "acceptedBeforeKill": 599,
+        "inFlightUnknown": 1,
+        "restartMs": 159,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 599,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1508
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 4,
+      "checks": {
+        "acceptedBeforeKill": 588,
+        "inFlightUnknown": 0,
+        "restartMs": 157,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 588,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1520
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 5,
+      "checks": {
+        "acceptedBeforeKill": 571,
+        "inFlightUnknown": 0,
+        "restartMs": 157,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 571,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1480
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 6,
+      "checks": {
+        "acceptedBeforeKill": 589,
+        "inFlightUnknown": 2,
+        "restartMs": 169,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 589,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1517
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 7,
+      "checks": {
+        "acceptedBeforeKill": 584,
+        "inFlightUnknown": 0,
+        "restartMs": 158,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 584,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1496
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 8,
+      "checks": {
+        "acceptedBeforeKill": 594,
+        "inFlightUnknown": 1,
+        "restartMs": 208,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 594,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1486
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 9,
+      "checks": {
+        "acceptedBeforeKill": 583,
+        "inFlightUnknown": 1,
+        "restartMs": 208,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 583,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1460
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 10,
+      "checks": {
+        "acceptedBeforeKill": 576,
+        "inFlightUnknown": 0,
+        "restartMs": 209,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 576,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1469
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 11,
+      "checks": {
+        "acceptedBeforeKill": 582,
+        "inFlightUnknown": 1,
+        "restartMs": 207,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 582,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1480
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 12,
+      "checks": {
+        "acceptedBeforeKill": 568,
+        "inFlightUnknown": 0,
+        "restartMs": 209,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 568,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1458
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 13,
+      "checks": {
+        "acceptedBeforeKill": 578,
+        "inFlightUnknown": 0,
+        "restartMs": 211,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 578,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1475
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 14,
+      "checks": {
+        "acceptedBeforeKill": 579,
+        "inFlightUnknown": 1,
+        "restartMs": 214,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 579,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1481
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 15,
+      "checks": {
+        "acceptedBeforeKill": 562,
+        "inFlightUnknown": 0,
+        "restartMs": 261,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 562,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1437
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 16,
+      "checks": {
+        "acceptedBeforeKill": 561,
+        "inFlightUnknown": 1,
+        "restartMs": 211,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 561,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1458
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 17,
+      "checks": {
+        "acceptedBeforeKill": 574,
+        "inFlightUnknown": 1,
+        "restartMs": 213,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 574,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1458
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 18,
+      "checks": {
+        "acceptedBeforeKill": 576,
+        "inFlightUnknown": 2,
+        "restartMs": 259,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 576,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1458
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 19,
+      "checks": {
+        "acceptedBeforeKill": 581,
+        "inFlightUnknown": 1,
+        "restartMs": 259,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 581,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1480
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 20,
+      "checks": {
+        "acceptedBeforeKill": 575,
+        "inFlightUnknown": 10,
+        "restartMs": 260,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 575,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1478
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 21,
+      "checks": {
+        "acceptedBeforeKill": 573,
+        "inFlightUnknown": 0,
+        "restartMs": 258,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 573,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1471
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 22,
+      "checks": {
+        "acceptedBeforeKill": 593,
+        "inFlightUnknown": 0,
+        "restartMs": 260,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 593,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1490
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 23,
+      "checks": {
+        "acceptedBeforeKill": 567,
+        "inFlightUnknown": 6,
+        "restartMs": 261,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 567,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1474
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 24,
+      "checks": {
+        "acceptedBeforeKill": 569,
+        "inFlightUnknown": 1,
+        "restartMs": 260,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 569,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1463
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 25,
+      "checks": {
+        "acceptedBeforeKill": 582,
+        "inFlightUnknown": 0,
+        "restartMs": 312,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 582,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1454
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 26,
+      "checks": {
+        "acceptedBeforeKill": 572,
+        "inFlightUnknown": 9,
+        "restartMs": 261,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 572,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1507
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 27,
+      "checks": {
+        "acceptedBeforeKill": 562,
+        "inFlightUnknown": 2,
+        "restartMs": 267,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 562,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1413
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 28,
+      "checks": {
+        "acceptedBeforeKill": 564,
+        "inFlightUnknown": 6,
+        "restartMs": 310,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 564,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1474
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 29,
+      "checks": {
+        "acceptedBeforeKill": 577,
+        "inFlightUnknown": 1,
+        "restartMs": 310,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 577,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1462
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 30,
+      "checks": {
+        "acceptedBeforeKill": 544,
+        "inFlightUnknown": 8,
+        "restartMs": 312,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 544,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1434
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 31,
+      "checks": {
+        "acceptedBeforeKill": 574,
+        "inFlightUnknown": 0,
+        "restartMs": 316,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 574,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1429
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 32,
+      "checks": {
+        "acceptedBeforeKill": 585,
+        "inFlightUnknown": 0,
+        "restartMs": 361,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 585,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1458
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 33,
+      "checks": {
+        "acceptedBeforeKill": 566,
+        "inFlightUnknown": 1,
+        "restartMs": 414,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 566,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1419
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 34,
+      "checks": {
+        "acceptedBeforeKill": 570,
+        "inFlightUnknown": 0,
+        "restartMs": 312,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 570,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1453
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 35,
+      "checks": {
+        "acceptedBeforeKill": 558,
+        "inFlightUnknown": 0,
+        "restartMs": 366,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 558,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1432
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 36,
+      "checks": {
+        "acceptedBeforeKill": 565,
+        "inFlightUnknown": 0,
+        "restartMs": 313,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 565,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1454
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 37,
+      "checks": {
+        "acceptedBeforeKill": 544,
+        "inFlightUnknown": 3,
+        "restartMs": 362,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 544,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1434
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 38,
+      "checks": {
+        "acceptedBeforeKill": 562,
+        "inFlightUnknown": 5,
+        "restartMs": 364,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 562,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1443
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 39,
+      "checks": {
+        "acceptedBeforeKill": 569,
+        "inFlightUnknown": 0,
+        "restartMs": 361,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 569,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1434
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 40,
+      "checks": {
+        "acceptedBeforeKill": 561,
+        "inFlightUnknown": 0,
+        "restartMs": 361,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 561,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1443
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 41,
+      "checks": {
+        "acceptedBeforeKill": 561,
+        "inFlightUnknown": 0,
+        "restartMs": 361,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 561,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1425
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 42,
+      "checks": {
+        "acceptedBeforeKill": 564,
+        "inFlightUnknown": 2,
+        "restartMs": 373,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 564,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1418
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 43,
+      "checks": {
+        "acceptedBeforeKill": 556,
+        "inFlightUnknown": 1,
+        "restartMs": 361,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 556,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1418
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 44,
+      "checks": {
+        "acceptedBeforeKill": 547,
+        "inFlightUnknown": 2,
+        "restartMs": 363,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 547,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1422
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 45,
+      "checks": {
+        "acceptedBeforeKill": 549,
+        "inFlightUnknown": 1,
+        "restartMs": 462,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 549,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1393
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 46,
+      "checks": {
+        "acceptedBeforeKill": 561,
+        "inFlightUnknown": 1,
+        "restartMs": 412,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 561,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1426
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 47,
+      "checks": {
+        "acceptedBeforeKill": 541,
+        "inFlightUnknown": 15,
+        "restartMs": 413,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 541,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1393
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 48,
+      "checks": {
+        "acceptedBeforeKill": 551,
+        "inFlightUnknown": 3,
+        "restartMs": 410,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 551,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1430
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 49,
+      "checks": {
+        "acceptedBeforeKill": 561,
+        "inFlightUnknown": 0,
+        "restartMs": 413,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 561,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1422
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 50,
+      "checks": {
+        "acceptedBeforeKill": 564,
+        "inFlightUnknown": 0,
+        "restartMs": 412,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 564,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1416
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 51,
+      "checks": {
+        "acceptedBeforeKill": 548,
+        "inFlightUnknown": 0,
+        "restartMs": 463,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 548,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1398
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 52,
+      "checks": {
+        "acceptedBeforeKill": 543,
+        "inFlightUnknown": 1,
+        "restartMs": 462,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 543,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1404
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 53,
+      "checks": {
+        "acceptedBeforeKill": 549,
+        "inFlightUnknown": 0,
+        "restartMs": 466,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 549,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1396
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 54,
+      "checks": {
+        "acceptedBeforeKill": 535,
+        "inFlightUnknown": 7,
+        "restartMs": 463,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 535,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1401
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 55,
+      "checks": {
+        "acceptedBeforeKill": 535,
+        "inFlightUnknown": 8,
+        "restartMs": 466,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 535,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1391
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 56,
+      "checks": {
+        "acceptedBeforeKill": 564,
+        "inFlightUnknown": 0,
+        "restartMs": 462,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 564,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1415
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 57,
+      "checks": {
+        "acceptedBeforeKill": 557,
+        "inFlightUnknown": 0,
+        "restartMs": 463,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 557,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1377
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 58,
+      "checks": {
+        "acceptedBeforeKill": 545,
+        "inFlightUnknown": 2,
+        "restartMs": 461,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 545,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1380
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 59,
+      "checks": {
+        "acceptedBeforeKill": 553,
+        "inFlightUnknown": 2,
+        "restartMs": 518,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 553,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1390
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 60,
+      "checks": {
+        "acceptedBeforeKill": 538,
+        "inFlightUnknown": 3,
+        "restartMs": 518,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 538,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1366
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 61,
+      "checks": {
+        "acceptedBeforeKill": 537,
+        "inFlightUnknown": 3,
+        "restartMs": 512,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 537,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1382
+      },
+      "problems": [],
+      "pass": true
+    },
+    {
+      "cycle": 62,
+      "checks": {
+        "acceptedBeforeKill": 530,
+        "inFlightUnknown": 17,
+        "restartMs": 514,
+        "lostAcceptedAnswers": 0,
+        "duplicateConfirmed": 530,
+        "nextIndexOk": "50/50",
+        "stateJustBeforeEnd": "PLAYING",
+        "stateAfterEnd": "LOCKED",
+        "lateAnswerReason": "LOCKED",
+        "scoresOk": "50/50",
+        "totalAccepted": 1359
+      },
+      "problems": [],
+      "pass": true
+    }
+  ],
+  "pass": true
+}
