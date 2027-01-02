@@ -20,7 +20,10 @@ let phase = 'app'; // 시험 도구(캡처·axe)가 도는 중인지 구분
 function watch(page, name, problems) {
   page.on('pageerror', (e) => problems.push(`${name} pageerror: ${e.message}`));
   page.on('console', (m) => {
-    if (m.type() === 'error' && !/Failed to load resource.*(401|409)/.test(m.text())) problems.push(`${name} console[${phase}]: ${m.text()}`);
+    if (m.type() !== 'error' || /Failed to load resource.*(401|409)/.test(m.text())) return;
+    // WebKit: Playwright 화면 캡처가 스스로 주입하는 스타일이 CSP에 막히며 남는 경고(앱과 무관, 캡처 중에만 발생을 확인함)
+    if (phase === 'screenshot' && /Refused to apply a stylesheet/.test(m.text())) return;
+    problems.push(`${name} console[${phase}]: ${m.text()}`);
   });
 }
 
