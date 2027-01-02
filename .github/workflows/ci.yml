@@ -16,6 +16,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm audit --audit-level=high
       - run: npm test
       - run: npm run validate:content -- content/synthetic
       - run: node scripts/load-test.js --players 100 --duration 15 --out load-ci.json
