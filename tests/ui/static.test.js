@@ -275,3 +275,7 @@ test('navy pages keep dark muted text inside white cards (contrast) and use /api
   assert.match(apiJs, /'\/api\/health'/, 'browser health check must use /api/health (Cloud Run intercepts /healthz)');
   for (const f of files) assert.doesNotMatch(read(f), /fetch\(['"]\/healthz|get\(['"]\/healthz/, `${rel(f)} calls /healthz`);
 });
+
+test('ghost buttons inside white cards on navy pages use dark text (skip button was invisible)', () => {
+  assert.match(css, /\.theme-navy \.q-card \.btn-ghost[^{]*\{\s*color:\s*var\(--ink\)/);
+});
