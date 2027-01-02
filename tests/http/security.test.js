@@ -260,3 +260,43 @@ test('JS·CSS는 no-cache(새 판 반입 직후 옛 파일과 섞이지 않게)'
     }
   } finally { await d.close(); }
 });
+
+test('정적 파일: ETag 재검증 304, brotli·gzip 압축, 사람용 404 안내 페이지, HTTPS일 때만 HSTS', async () => {
+  const h = await startApp({ trustProxy: true });
+  try {
+    const r1 = await fetch(`${h.base}/assets/app.css`, { headers: { 'Accept-Encoding': 'br, gzip' } });
+    const body = Buffer.from(await r1.arrayBuffer());
+    assert.equal(r1.status, 200);
+    assert.equal(r1.headers.get('content-encoding'), 'br');
+    assert.equal(r1.headers.get('vary'), 'Accept-Encoding');
+    const etag = r1.headers.get('etag');
+    assert.match(etag, /^"[A-Za-z0-9_-]{22}"$/);
+    const raw = (await import('node:fs')).readFileSync(new URL('../../public/assets/app.css', import.meta.url));
+    assert.ok(Number(r1.headers.get('content-length')) < raw.length / 2, '압축 효과(전송 크기)');
+    assert.deepEqual(body, raw); // fetch가 자동으로 풀어 준 내용 = 원본
+    const gz = await fetch(`${h.base}/assets/app.css`, { headers: { 'Accept-Encoding': 'gzip' } });
+    assert.equal(gz.headers.get('content-encoding'), 'gzip');
+    await gz.arrayBuffer();
+    const plain = await fetch(`${h.base}/assets/app.css`, { headers: { 'Accept-Encoding': 'identity' } });
+    assert.equal(plain.headers.get('content-encoding'), null);
+    assert.equal(Number(plain.headers.get('content-length')), raw.length);
+    await plain.arrayBuffer();
+    const r304 = await fetch(`${h.base}/assets/app.css`, { headers: { 'If-None-Match': etag } });
+    assert.equal(r304.status, 304);
+    assert.equal(r304.headers.get('etag'), etag);
+    const nf = await fetch(`${h.base}/no-such-page`, { headers: { Accept: 'text/html' } });
+    assert.equal(nf.status, 404);
+    assert.match(await nf.text(), /페이지를 찾을 수 없어요/);
+    const nf2 = await fetch(`${h.base}/no-such.js`);
+    assert.equal(nf2.status, 404);
+    assert.doesNotMatch(await nf2.text(), /<html/);
+    const https = await fetch(`${h.base}/api/health`, { headers: { 'X-Forwarded-Proto': 'https' } });
+    assert.equal(https.headers.get('strict-transport-security'), 'max-age=15552000');
+    await https.arrayBuffer();
+    const http = await fetch(`${h.base}/api/health`);
+    assert.equal(http.headers.get('strict-transport-security'), null);
+    await http.arrayBuffer();
+  } finally {
+    await h.close();
+  }
+});

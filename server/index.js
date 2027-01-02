@@ -49,5 +49,11 @@ async function shutdown(sig) {
   }
   process.exit(0);
 }
+// 예상하지 못한 오류: 기록만 남기고(개인 정보 없음) 처리 중이던 요청 외에는 계속 운영. 동기 예외는 안전하게 종료 후 재시작에 맡긴다.
+process.on('unhandledRejection', (err) => console.error(`[error] 처리되지 않은 비동기 오류: ${err && err.stack ? err.stack : err}`));
+process.on('uncaughtException', (err) => {
+  console.error(`[fatal] 처리되지 않은 예외: ${err && err.stack ? err.stack : err}`);
+  shutdown('uncaughtException');
+});
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 process.on('SIGINT', () => shutdown('SIGINT'));

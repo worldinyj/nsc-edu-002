@@ -291,6 +291,10 @@ export function createApp(config) {
   // ---------- 요청 처리 ----------
   async function handle(req, res) {
     for (const [k, v] of Object.entries(headers)) res.setHeader(k, v);
+    // HTTPS로 들어온 요청에만 HSTS(Cloud Run 등 프록시 뒤는 TRUST_PROXY=1일 때 X-Forwarded-Proto를 믿는다)
+    if (req.socket?.encrypted || (config.trustProxy && String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() === 'https')) {
+      res.setHeader('Strict-Transport-Security', 'max-age=15552000');
+    }
     let url;
     try {
       url = new URL(req.url || '/', 'http://local');
@@ -321,6 +325,8 @@ export function createApp(config) {
         return res.end();
       }
       if (await serveStatic(req, res, config.publicDir, pathname)) return;
+      // 사람이 연 페이지 주소면 안내 화면(404), 그 외(스크립트·이미지 등)는 짧은 글자
+      if (String(req.headers.accept || '').includes('text/html') && (await serveStatic(req, res, config.publicDir, '/404.html', { status: 404 }))) return;
       sendText(res, 404, '페이지를 찾을 수 없습니다.', 'text/plain; charset=utf-8');
     } catch (err) {
       if (res.headersSent) {

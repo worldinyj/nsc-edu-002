@@ -1,6 +1,8 @@
 // HTTP 공통 도우미: 보안 헤더, JSON 응답·오류, 본문 읽기(8KB 제한), 정적 파일.
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
+import { createHash } from 'node:crypto';
 
 export const BODY_LIMIT = 8 * 1024;
 
@@ -119,8 +121,39 @@ export function readJson(req, limit = BODY_LIMIT) {
   });
 }
 
-/** public/ 아래 파일 제공. 점 파일·상위 경로 차단. 처리했으면 true. */
-export async function serveStatic(req, res, publicDir, pathname) {
+const COMPRESSIBLE = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt', '.webmanifest', '.map']);
+const STATIC_CACHE = new Map(); // file -> { key, etag, raw, gz, br }
+const STATIC_CACHE_MAX_BYTES = 512 * 1024; // 이보다 큰 파일은 캐시·압축 없이 그대로 보낸다
+
+/** 파일 내용(크기·수정 시각 기준)을 읽어 ETag와 gzip·brotli 판을 메모리에 둔다. 작은 정적 파일 전용. */
+async function loadStatic(file, st, ext) {
+  const key = `${st.size}:${st.mtimeMs}`;
+  const hit = STATIC_CACHE.get(file);
+  if (hit && hit.key === key) return hit;
+  const raw = await fs.promises.readFile(file);
+  const etag = `"${createHash('sha256').update(raw).digest('base64url').slice(0, 22)}"`;
+  const entry = { key, etag, raw, gz: null, br: null };
+  if (COMPRESSIBLE.has(ext) && raw.length >= 512) {
+    entry.gz = zlib.gzipSync(raw, { level: 9 });
+    entry.br = zlib.brotliCompressSync(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 11, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } });
+  }
+  STATIC_CACHE.set(file, entry);
+  return entry;
+}
+
+function pickEncoding(req) {
+  const ae = String(req.headers['accept-encoding'] || '');
+  const q = (name) => {
+    const m = new RegExp(`(?:^|,)\\s*${name}\\s*(?:;\\s*q=([0-9.]+))?`, 'i').exec(ae);
+    return m ? (m[1] === undefined ? 1 : Number(m[1])) : 0;
+  };
+  if (q('br') > 0) return 'br';
+  if (q('gzip') > 0) return 'gzip';
+  return null;
+}
+
+/** public/ 아래 파일 제공. 점 파일·상위 경로 차단. ETag 재검증(304), gzip·brotli 압축. 처리했으면 true. */
+export async function serveStatic(req, res, publicDir, pathname, { status = 200 } = {}) {
   let rel;
   try {
     rel = decodeURIComponent(pathname);
@@ -145,22 +178,43 @@ export async function serveStatic(req, res, publicDir, pathname) {
   const type = CONTENT_TYPES[ext] || 'application/octet-stream';
   const headers = {
     'Content-Type': type,
-    'Content-Length': st.size,
-    // 새 판을 올린 직후에도 옛 JS·CSS가 섞이지 않도록 모든 정적 파일은 매번 재검증한다(작은 파일이라 비용이 적음).
+    // 새 판을 올린 직후에도 옛 JS·CSS가 섞이지 않도록 모든 정적 파일은 매번 재검증한다(ETag로 304, 비용이 적음).
     'Cache-Control': ext === '.svg' || ext === '.ico' ? 'public, max-age=300' : 'no-cache',
     'Last-Modified': st.mtime.toUTCString(),
   };
-  res.writeHead(200, headers);
-  if (req.method === 'HEAD') return res.end(), true;
-  await new Promise((resolve) => {
-    const s = fs.createReadStream(file);
-    s.on('error', () => {
-      res.destroy();
-      resolve();
+  if (st.size > STATIC_CACHE_MAX_BYTES) {
+    res.writeHead(status, { ...headers, 'Content-Length': st.size });
+    if (req.method === 'HEAD') return res.end(), true;
+    await new Promise((resolve) => {
+      const s = fs.createReadStream(file);
+      s.on('error', () => {
+        res.destroy();
+        resolve();
+      });
+      s.on('end', resolve);
+      s.pipe(res);
     });
-    s.on('end', resolve);
-    s.pipe(res);
-  });
+    return true;
+  }
+  const entry = await loadStatic(file, st, ext);
+  headers.ETag = entry.etag;
+  if (entry.gz) headers.Vary = 'Accept-Encoding';
+  const inm = String(req.headers['if-none-match'] || '');
+  if (status === 200 && inm && inm.split(',').some((t) => t.trim().replace(/^W\//, '') === entry.etag)) {
+    res.writeHead(304, { ETag: entry.etag, 'Cache-Control': headers['Cache-Control'], ...(headers.Vary ? { Vary: headers.Vary } : {}) });
+    res.end();
+    return true;
+  }
+  let body = entry.raw;
+  if (entry.gz) {
+    const enc = pickEncoding(req);
+    if (enc === 'br') (body = entry.br), (headers['Content-Encoding'] = 'br');
+    else if (enc === 'gzip') (body = entry.gz), (headers['Content-Encoding'] = 'gzip');
+  }
+  headers['Content-Length'] = body.length;
+  res.writeHead(status, headers);
+  if (req.method === 'HEAD') return res.end(), true;
+  res.end(body);
   return true;
 }
 

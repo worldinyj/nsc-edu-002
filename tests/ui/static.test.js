@@ -33,18 +33,19 @@ test('expected pages exist', () => {
 
 for (const f of htmlFiles) {
   const src = read(f);
+  const staticOnly = rel(f).endsWith('404.html'); // 스크립트 없는 안내 페이지
   test(`${rel(f)}: lang, viewport, title, live region`, () => {
     assert.match(src, /<html[^>]*\blang="ko"/, 'html lang="ko"');
     assert.match(src, /<meta[^>]+name="viewport"[^>]+width=device-width/, 'viewport meta');
     assert.match(src, /<meta charset="utf-8">/i, 'charset');
     assert.match(src, /<title>[^<]+<\/title>/, 'title');
-    assert.match(src, /id="sr-live"[^>]*aria-live="polite"|aria-live="polite"[^>]*id="sr-live"/, 'screen-reader live region');
+    if (!staticOnly) assert.match(src, /id="sr-live"[^>]*aria-live="polite"|aria-live="polite"[^>]*id="sr-live"/, 'screen-reader live region');
     assert.match(src, /<main\b/, 'main landmark');
   });
 
   test(`${rel(f)}: CSP-safe (no inline script/style, no on* handlers, no style=)`, () => {
     const scripts = [...src.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
-    assert.ok(scripts.length >= 1, 'has a module script');
+    assert.ok(staticOnly ? scripts.length === 0 : scripts.length >= 1, staticOnly ? 'static page has no script' : 'has a module script');
     for (const [, attrs, body] of scripts) {
       assert.match(attrs, /\bsrc="\/[^"]+\.js"/, 'script must use src to a local file');
       assert.equal(body.trim(), '', 'script body must be empty');
