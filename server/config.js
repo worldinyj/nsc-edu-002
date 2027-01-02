@@ -1,6 +1,6 @@
 // SAFETY BLITZ 60 — 환경변수 → 설정 객체 (TRD §7)
 import { randomBytes } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -86,8 +86,7 @@ export function loadConfig(env = process.env) {
     releaseProfile,
     teacherKey,
     contentAdminKey,
-    tokenSecret: tokenSecretProvided ? env.TOKEN_SECRET : randomBytes(32).toString('base64url'),
-    tokenSecretProvided,
+    ...tokenSecretOf(env, tokenSecretProvided, storageMode),
     publicOrigin,
     contentDir: env.CONTENT_DIR || null,
     storageMode,
@@ -108,6 +107,37 @@ export function loadConfig(env = process.env) {
     tokenTtlMs: 12 * 60 * 60 * 1000,
     clock: systemClock,
   };
+}
+
+/**
+ * 토큰 서명 키. TOKEN_SECRET이 있으면 그것을 쓰고, 없으면 file 저장소일 때 데이터 파일 옆에
+ * 무작위 키를 한 번 만들어(0600) 재시작해도 같은 키를 쓴다(세션은 복구되는데 토큰만 무효가 되는 일 방지).
+ * memory 저장소는 재시작하면 세션도 사라지므로 매번 새 키.
+ */
+function tokenSecretOf(env, provided, storageMode) {
+  if (provided) return { tokenSecret: env.TOKEN_SECRET, tokenSecretProvided: true, tokenSecretSource: 'env' };
+  if (storageMode === 'file') {
+    const file = path.resolve(env.DATA_FILE || path.join(ROOT, 'data', 'state.json')) + '.token-secret';
+    try {
+      const v = readFileSync(file, 'utf8').trim();
+      if (v.length >= 32) return { tokenSecret: v, tokenSecretProvided: false, tokenSecretSource: 'file' };
+    } catch {
+      /* 없으면 새로 만든다 */
+    }
+    const v = randomBytes(32).toString('base64url');
+    try {
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, v + '\n', { mode: 0o600, flag: 'wx' });
+      return { tokenSecret: v, tokenSecretProvided: false, tokenSecretSource: 'file' };
+    } catch {
+      // 동시에 다른 프로세스가 만들었거나 쓸 수 없으면 한 번 더 읽고, 그래도 안 되면 임시 키
+      try {
+        const again = readFileSync(file, 'utf8').trim();
+        if (again.length >= 32) return { tokenSecret: again, tokenSecretProvided: false, tokenSecretSource: 'file' };
+      } catch {}
+    }
+  }
+  return { tokenSecret: randomBytes(32).toString('base64url'), tokenSecretProvided: false, tokenSecretSource: 'ephemeral' };
 }
 
 /** 테스트·스크립트용: 기본값 위에 덮어쓰기. */
