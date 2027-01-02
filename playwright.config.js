@@ -21,7 +21,12 @@ export default defineConfig({
     locale: 'ko-KR',
     timezoneId: 'Asia/Seoul',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    // iOS Safari와 같은 엔진(WebKit), Firefox 엔진에서도 같은 수업을 돌린다(실기기 대체는 아님)
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+  ],
   webServer: {
     command: 'node server/index.js',
     url: `http://127.0.0.1:${PORT}/api/health`,

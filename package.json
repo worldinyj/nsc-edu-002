@@ -16,6 +16,7 @@
     "recovery": "node scripts/recovery-test.js",
     "rehearsal": "node scripts/classroom-rehearsal.js",
     "test:e2e": "playwright test",
+    "test:e2e:chromium": "playwright test --project=chromium",
     "approve:content": "node scripts/approve-content.js"
   },
   "dependencies": {

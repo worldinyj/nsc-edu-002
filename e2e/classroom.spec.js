@@ -24,7 +24,7 @@ function watch(page, name, problems) {
 }
 
 async function shot(page, file) {
-  await page.screenshot({ path: `${SHOTS}/${file}.png`, fullPage: true });
+  await page.screenshot({ path: `${SHOTS}/${test.info().project.name}-${file}.png`, fullPage: true });
 }
 
 /** 접근성(axe, WCAG 2.1 AA serious·critical)·가로 넘침·터치 영역(휴대폰 44px) 점검. 문제는 problems에 모은다. */
@@ -86,7 +86,15 @@ async function playUntilDone(page, { skipEvery = 0, stopAfter = Infinity } = {})
   return n;
 }
 
-test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 공개(강사·프로젝터·교육생)', async ({ browser }) => {
+/** Firefox는 isMobile·hasTouch를 지원하지 않으므로 화면 크기·UA만 쓴다. */
+function phone(d, browserName) {
+  if (browserName !== 'firefox') return d;
+  const { isMobile, hasTouch, defaultBrowserType, ...rest } = d;
+  return rest;
+}
+
+test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 공개(강사·프로젝터·교육생)', async ({ browser, browserName }) => {
+  const tag = browserName;
   const problems = [];
 
   // ---- 강사 ----
@@ -122,7 +130,7 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
   // ---- 교육생: QR 주소로 입장 ----
   const players = [];
   for (let i = 0; i < PLAYERS; i++) {
-    const ctx = await browser.newContext({ ...PHONES[i % PHONES.length], locale: 'ko-KR' });
+    const ctx = await browser.newContext({ ...phone(PHONES[i % PHONES.length], browserName), locale: 'ko-KR' });
     const page = await ctx.newPage();
     watch(page, `player${i}`, problems);
     const t0 = Date.now();
@@ -144,7 +152,7 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
   await audit(projector, 'projector-lobby', problems);
   // 입장 화면(코드 직접 입력) 자체도 점검
   {
-    const ctx = await browser.newContext({ ...devices['iPhone SE'], locale: 'ko-KR' });
+    const ctx = await browser.newContext({ ...phone(devices['iPhone SE'], browserName), locale: 'ko-KR' });
     const page = await ctx.newPage();
     await page.goto('/play.html');
     await expect(screen(page, 'join')).toBeVisible();
@@ -216,6 +224,6 @@ test('수업 한 번: QR 입장 → 3모드 연속 → 자동 마감 → 결과 
   for (const m of MODES) expect(csv).toContain(`,${m.key},`);
   for (const p of players) expect(csv).not.toContain(p.alias);
 
-  fs.writeFileSync('e2e-results/summary.json', JSON.stringify({ code, players: players.map((p) => ({ joinMs: p.joinMs, consent: p.consent })), rounds: summary, audits, problems }, null, 2));
+  fs.writeFileSync(`e2e-results/summary-${tag}.json`, JSON.stringify({ code, players: players.map((p) => ({ joinMs: p.joinMs, consent: p.consent })), rounds: summary, audits, problems }, null, 2));
   expect(problems, problems.join('\n')).toEqual([]);
 });
